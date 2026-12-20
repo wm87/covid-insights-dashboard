@@ -1,0 +1,76 @@
+COVID INSIGHTS DASHBOARD
+TEST- UND EVALUIERUNGSLIZENZ
+Version 1.0 — 20. Dezember 2026
+
+1. Geltungsbereich
+
+Diese Lizenz gilt ausschließlich für Quellcode und Dokumentation dieses
+Projekts, soweit die jeweilige Rechteinhaberin oder der jeweilige
+Rechteinhaber die erforderlichen Rechte daran besitzt („Projektmaterialien“).
+Nicht umfasst sind insbesondere COVID-19-Quelldaten, Drittanbieterpakete,
+Schriftarten, Karten- und Geografiedaten sowie sonstige Inhalte Dritter.
+
+„Rechteinhaber“ bezeichnet die jeweilige Person oder Organisation, die
+berechtigt ist, Rechte an den von ihr bereitgestellten Projektmaterialien
+unter dieser Lizenz einzuräumen.
+
+2. Erlaubte Nutzung
+
+Unter Einhaltung dieser Lizenz wird eine weltweite, unentgeltliche,
+nicht-exklusive und nicht übertragbare Erlaubnis erteilt, die
+Projektmaterialien ausschließlich zu privaten, nichtkommerziellen Prüf-,
+Lern-, Evaluierungs- und Testzwecken herunterzuladen, auszuführen, intern zu
+kopieren und zu verändern.
+
+3. Nicht erlaubte Nutzung
+
+Jede kommerzielle Nutzung ist untersagt. Dazu zählen insbesondere:
+
+- Einsatz im Geschäftsbetrieb oder in produktiven Systemen eines
+  gewinnorientierten Unternehmens;
+- Einbindung in ein kommerzielles Produkt oder eine kommerzielle
+  Dienstleistung;
+- Verkauf, Vermietung, Monetarisierung oder entgeltliche Bereitstellung;
+- Angebot eines gehosteten Dienstes oder einer Produktionsinstanz für
+  Kundinnen, Kunden oder sonstige Dritte.
+
+„Nichtkommerziell“ bedeutet, dass die Nutzung weder unmittelbar auf Einnahmen
+oder Vergütung gerichtet ist noch kommerzielle Geschäftsabläufe, Produkte
+oder Dienstleistungen unterstützt. Im Zweifel ist vor der Nutzung eine
+schriftliche Genehmigung des Rechteinhabers einzuholen.
+
+4. Weitergabe
+
+Kopien oder geänderte Fassungen dürfen ausschließlich für dieselben
+nichtkommerziellen Prüf- und Testzwecke weitergegeben werden. Bei jeder
+Weitergabe müssen diese Lizenz und alle vorhandenen Urheberrechts- und
+Quellenhinweise vollständig erhalten bleiben. Eine Weitergabe als
+kommerzielles Produkt, Dienst oder Produktionsangebot ist nicht gestattet.
+
+5. Rechte und Beendigung
+
+Alle nicht ausdrücklich eingeräumten Rechte bleiben vorbehalten. Diese
+Lizenz gewährt keine Marken- oder Namensrechte und erlaubt nicht, eine
+Unterstützung oder Empfehlung durch den Rechteinhaber zu behaupten. Bei
+Verstoß gegen diese Lizenz endet die Nutzungserlaubnis automatisch; eine
+erneute Erlaubnis kann ausschließlich schriftlich erteilt werden.
+
+6. Drittanbieterinhalte
+
+Für ausgeschlossene Daten und Inhalte Dritter gelten deren jeweilige
+Lizenz- und Nutzungsbedingungen. Insbesondere unterliegen die im README
+genannten Johns-Hopkins-CSSE-Daten den dort beschriebenen
+Attributionsbedingungen der CC BY 4.0. Diese Projektlizenz ändert oder
+ersetzt solche Bedingungen nicht.
+
+7. Gewährleistung und Haftung
+
+Die Projektmaterialien werden, soweit gesetzlich zulässig, ohne Gewähr und
+„wie besehen“ bereitgestellt. Es werden keine ausdrücklichen oder
+stillschweigenden Garantien übernommen, insbesondere keine Garantie für
+Richtigkeit, Vollständigkeit, Eignung oder Verfügbarkeit. Soweit gesetzlich
+zulässig, haftet der Rechteinhaber nicht für Schäden, die aus der Nutzung
+oder der Unmöglichkeit der Nutzung der Projektmaterialien entstehen.
+
+Diese Lizenz ist eine projektspezifische Nutzungsbedingung, keine
+OSI-anerkannte Open-Source-Lizenz und keine Rechtsberatung.
