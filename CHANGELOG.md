@@ -14,6 +14,7 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Ein Datum außerhalb des Archivs setzte alle Kennzahlen auf null.
 - Das 7-Tage-Mittel ignorierte am Anfang eines Zeitraums die Tage davor.
 - Die Suche im Ländervergleich zeigte falsche Rangnummern.
+- Zeitachsen wiederholten bei kurzen Zeiträumen denselben Monat.
 - Auf mittelgroßen Bildschirmen nutzten Zeitverlauf und Ländervergleich nur die halbe Breite.
 
 ### Hinzugefügt
