@@ -2,16 +2,36 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="Interaktives Dashboard für historische COVID-19-Zeitreihen aus dem Johns-Hopkins-Archiv."
     />
-    <meta name="theme-color" content="#f5f7fb" />
-    <title>COVID Insights — Historisches Dashboard</title>
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+    <link rel="canonical" href="https://wm87.github.io/covid-insights-dashboard/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="COVID Insights" />
+    <meta
+      property="og:description"
+      content="Fälle, Verläufe und Weltkarte zur COVID-19-Pandemie, interaktiv aus dem Johns-Hopkins-Archiv."
+    />
+    <meta property="og:url" content="https://wm87.github.io/covid-insights-dashboard/" />
+    <meta
+      property="og:image"
+      content="https://wm87.github.io/covid-insights-dashboard/social-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Übersicht mit Kennzahlen, Verlauf und Länderrangliste" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>COVID Insights</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Dieses Dashboard benötigt JavaScript.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

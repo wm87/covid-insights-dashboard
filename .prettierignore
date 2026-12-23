@@ -1,0 +1,7 @@
+coverage
+dist
+docs/screenshots
+legacy
+package-lock.json
+playwright-report
+test-results

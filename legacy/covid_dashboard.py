@@ -104,7 +104,7 @@ def standardize_country_names(raw_list: list[str], shapefile_names: set[str]) ->
 @st.cache_data
 def build_country_coords(_world_df: gpd.GeoDataFrame, countries: list[str]) -> dict[str, tuple[float, float]]:
     coords_df = _world_df[[country_col, "Longitude", "Latitude"]].copy()
-    coords_df.rename(columns={country_col: "Country"}, inplace=True)
+    coords_df = coords_df.rename(columns={country_col: "Country"})
 
     def get_coords(name: str):
         corrected = country_name_corrections.get(name, name)
@@ -263,7 +263,7 @@ if selected_tab == "📈 Verlauf":
     else:
         grp = plot_df.groupby(["Date", "Continent"]).sum(numeric_only=True).reset_index()
         fig = px.line(grp, x="Date", y=metric, color="Continent", title="Zeitverlauf")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 # 🌡️ Heatmap
 elif selected_tab == "🌡️ Heatmap":
@@ -278,7 +278,7 @@ elif selected_tab == "🌡️ Heatmap":
                      labels=dict(color="log(1 + Fälle)" if logscale else "Fälle"),
                      color_continuous_scale=cmap, aspect="auto")
     fig2.update_layout(xaxis_nticks=20, yaxis={'autorange': 'reversed'})
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width="stretch")
 
 # 🌍 Karte
 elif selected_tab == "🌍 Karte":
@@ -322,7 +322,7 @@ elif selected_tab == "🌍 Karte":
     )
 
     fig3.update_layout(margin=dict(l=0, r=0, t=40, b=0))
-    st.plotly_chart(fig3, use_container_width=True, config={"scrollZoom": True})
+    st.plotly_chart(fig3, width="stretch", config={"scrollZoom": True})
 
 
 # 🔥 Folium

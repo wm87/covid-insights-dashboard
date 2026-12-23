@@ -1,0 +1,84 @@
+:where(html) {
+  box-sizing: border-box;
+  color: var(--color-text);
+  background: var(--color-background);
+  color-scheme: light;
+  accent-color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(html *, html *::before, html *::after) {
+  box-sizing: inherit;
+}
+
+:where(body, h1, h2, p, ul, ol, dl, dd, figure, fieldset) {
+  margin: 0;
+}
+
+:where(ul, ol, fieldset) {
+  padding: 0;
+  border: 0;
+}
+
+:where(h1, h2) {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(h1) {
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+:where(h2) {
+  font-size: var(--text-lg);
+}
+
+:where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button, select, summary, label:has(input), input[type="range"]):not(:disabled) {
+  cursor: pointer;
+}
+
+:where(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:where(a) {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+  color: var(--color-accent-strong);
+}
+
+:where(a, button, input, select, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Receives focus from scripts after navigation, never from the Tab key. */
+:where([tabindex="-1"]):focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, .map-country) {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      fill 0.15s;
+  }
+}
