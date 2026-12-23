@@ -194,10 +194,16 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
+# The Python rule `lib/` above must not hide application code
+!src/lib/
+
 # Node / Vite
 node_modules/
 dist/
 coverage/
+playwright-report/
+test-results/
+backup-vor-upgrade-*.zip
 *.tsbuildinfo
 
 # Cursor

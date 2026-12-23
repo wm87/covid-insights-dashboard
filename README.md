@@ -6,23 +6,27 @@ COVID Insights macht globale und länderspezifische Verläufe in Charts, Heatmap
 
 > **Historisches Archiv, kein Live-Monitoring.** Die Zeitreihen des Johns-Hopkins-CSSE-Archivs enden am **9. März 2023**. Diese Anwendung ist weder ein aktueller Lagebericht noch für medizinische oder klinische Entscheidungen bestimmt.
 
-## Showcase
+## Einblicke
 
-### Übersicht und Zeitreihen
+### Übersicht
 
-![Desktopansicht mit Kennzahlen, Zeitreihenchart und Länderranking](docs/screenshots/overview-desktop.png)
+![Übersicht mit Kennzahlen, Verlauf und Länderrangliste](docs/screenshots/overview-desktop.png)
 
-### Geografische Verteilung
+### Verlauf im Vergleich
 
-![Interaktive Weltkarte mit historischen COVID-19-Fallzahlen](docs/screenshots/world-map-desktop.png)
+![Neue Fälle pro Tag für fünf Länder im 7-Tage-Mittel](docs/screenshots/trends-desktop.png)
 
-### Mobil optimiert
+### Weltkarte
 
-![Mobile Übersicht mit Kennzahlen und unterer Hauptnavigation](docs/screenshots/overview-mobile.png)
+![Weltkarte mit bestätigten Fällen je Land](docs/screenshots/world-map-desktop.png)
 
 ### Heatmap
 
-![Wöchentliche Heatmap der historischen COVID-19-Fallzahlen](docs/screenshots/heatmap-desktop.png)
+![Heatmap der neuen Fälle je Land und Woche](docs/screenshots/heatmap-desktop.png)
+
+### Auf dem Handy
+
+![Übersicht für Deutschland auf dem Handy](docs/screenshots/overview-mobile.png)
 
 ## Warum dieses Projekt?
 
@@ -32,149 +36,80 @@ Das Projekt ist zugleich ein technisches Beispiel für eine typisierte, clientse
 
 ## Funktionsumfang
 
-| Bereich | Was du dort findest |
-| --- | --- |
-| **Übersicht** | Globale oder länderspezifische Kennzahlen, Zeitreihe und Ranking |
-| **Zeitverlauf** | Vergleich ausgewählter Länder oder Kontinente mit optionalem 7-Tage-Mittel |
-| **Heatmap** | Wöchentliche Momentaufnahmen der 20 Länder mit den höchsten Werten; vier Farbpaletten und lineare oder logarithmische Skala |
-| **Ausbreitungskarte** | Choropleth-, Punkt- und Heatmap-Modus, Länder-/Kontinentgruppierung sowie Datumsanimation |
-| **Ländervergleich** | Durchsuchbares Ranking für den ausgewählten Stichtag |
-| **Daten & Quellen** | Herkunft, Aufbereitung, Methodik und Einschränkungen |
+| Ansicht       | Was du dort findest                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------- |
+| **Übersicht** | Kennzahlen, Verlauf und Rangliste, weltweit oder für ein Land                                           |
+| **Verlauf**   | Bis zu acht Länder oder alle Kontinente im Vergleich                                                    |
+| **Heatmap**   | Wochenwerte der 20 Länder mit den höchsten Zahlen, vier Farbschemata, lineare oder logarithmische Skala |
+| **Karte**     | Flächen, Kreise oder Punkte, nach Land oder Kontinent, mit Zeitleiste zum Abspielen                     |
+| **Länder**    | Vollständige, durchsuchbare Rangliste für den gewählten Tag                                             |
+| **Quellen**   | Herkunft, Methodik und Grenzen der Daten                                                                |
 
-Zusätzlich lassen sich Zeitraum, Kennzahl und Land zentral filtern und die gefilterten Zeitreihen als CSV exportieren. Die Hauptnavigation passt sich dem Bildschirm an; auf kleinen Displays bleibt sie am unteren Rand erreichbar.
+Land, Kennzahl und Zeitraum gelten für alle Ansichten und stehen in der Adresse. Jede Auswahl lässt
+sich deshalb als Link teilen, zum Beispiel `?view=trends&metric=deaths&compare=DE,FR,IT`. Die Daten
+der Auswahl lassen sich als CSV exportieren, und jedes Diagramm gibt es auch als Tabelle.
 
 ## Schnellstart
 
-### Voraussetzungen
-
-- Node.js **20.19+** oder **22.12+**
-- npm **10+**
-- Internetzugang für den Abruf der archivierten CSV-Dateien
-
-### Lokal starten
+Benötigt werden Node.js **22.22.2+**, **24.15+** oder **26+** und eine Internetverbindung für die
+Daten. API-Schlüssel oder eine `.env`-Datei gibt es nicht.
 
 ```bash
-# im Projektverzeichnis
 npm ci
 npm run dev
 ```
 
-Vite gibt die lokale Entwicklungsadresse im Terminal aus. Öffne diese Adresse im Browser. Es werden weder API-Schlüssel noch eine `.env`-Datei benötigt.
+| Befehl                     | Zweck                                                       |
+| -------------------------- | ----------------------------------------------------------- |
+| `npm run dev`              | Entwicklungsserver                                          |
+| `npm run build`            | Typen prüfen und Produktionsdateien in `dist/` erzeugen     |
+| `npm run preview`          | Produktionsbuild lokal ansehen                              |
+| `npm run check`            | Format, Lint, Typen und Tests mit Abdeckung                 |
+| `npm run test:e2e`         | Browser-Tests am Produktionsbuild, inklusive WCAG-Prüfung   |
+| `npm run docs:screenshots` | Bilder für dieses README neu erzeugen, nach `npm run build` |
 
-### Verfügbare Befehle
+## Technik
 
-| Befehl | Zweck |
-| --- | --- |
-| `npm run dev` | Vite-Entwicklungsserver mit Hot Module Replacement starten |
-| `npm run lint` | ESLint-Prüfung ausführen |
-| `npm test` | Vitest-Tests einmalig ausführen |
-| `npm run test:watch` | Vitest im Watch-Modus starten |
-| `npm run build` | TypeScript-Projekt prüfen und optimierte Produktionsdateien unter `dist/` erzeugen |
-| `npm run preview` | Produktionsbuild lokal mit Vite Preview bereitstellen |
-
-Beispiel für einen lokalen Produktionscheck:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Technologie-Stack
-
-| Ebene | Technologie | Einsatz |
-| --- | --- | --- |
-| UI | React 19, TypeScript 5.9 | Komponentenbasierte Oberfläche und typisiertes Domänenmodell |
-| Tooling | Vite 8 | Entwicklung, Hot Reload und Produktionsbuild |
-| Visualisierung | Recharts 3 | Zeitreihen und Vergleiche |
-| Geografie | `react-simple-maps`, D3 Geo, TopoJSON, `world-atlas` | Weltkarte, Projektion und Geometrien |
-| CSV | Papa Parse | Parsen der Quelldateien im Browser |
-| Länder-Metadaten | `country-data` | Normalisierung und Kontinentzuordnung |
-| Icons | Lucide React | UI-Symbole |
-| Qualität | ESLint 10, Vitest 5 | Linting und automatisierte Tests |
-
-## Architektur
-
-```mermaid
-flowchart LR
-  source["JHU CSSE: 3 CSV-Zeitreihen"] --> fetch["Browser-Fetch + Papa Parse"]
-  fetch --> normalize["Datumsvalidierung, Aggregation und Alignment"]
-  normalize --> model["Typisiertes CovidDataset"]
-  model --> analytics["Kennzahlen, Trends, Rankings und CSV"]
-  analytics --> app["React-Dashboard"]
-  geo["world-atlas + country-data"] --> map["Weltkarte"]
-  app --> views["Übersicht · Zeitverlauf · Heatmap · Karte · Länder · Quellen"]
-  map --> views
-```
-
-### Datenfluss
-
-1. `src/data/covid.ts` lädt die Zeitreihen für bestätigte Fälle, Todesfälle und Genesene parallel von GitHub Raw.
-2. Papa Parse liest die CSV-Dateien. Datumsheader werden validiert; mehrere Provinz- oder Bundesstaatszeilen werden je Land aggregiert und Zeitachsen aufeinander ausgerichtet.
-3. Die Anwendung leitet tägliche Neu-Meldungen aus den Differenzen kumulierter Werte ab. „Aktive Fälle“ werden aus bestätigten Fällen abzüglich Todesfällen und Genesenen berechnet.
-4. Reine Funktionen in `src/data/analytics.ts` berechnen Kennzahlen, Trends, Vergleiche, Rankings und CSV-Exporte.
-5. `src/App.tsx` hält globale Filter und Navigationszustand. Die umfangreicheren Chart-, Heatmap- und Kartenkomponenten werden bei Bedarf lazy geladen; Darstellungsoptionen verbleiben jeweils in ihrer Visualisierungskomponente.
-
-Es gibt keinen eigenen Server, keine Datenbank und keine API-Schicht. Der Browser ruft die Datenquelle direkt über HTTPS ab. Netzwerk- und CSV-Fehler werden in der Oberfläche angezeigt.
-
-## Projektstruktur
+| Bereich             | Eingesetzt                                                          |
+| ------------------- | ------------------------------------------------------------------- |
+| Oberfläche          | React 19, TypeScript 7, CSS mit Cascade Layers und Design-Tokens    |
+| Diagramme und Karte | Recharts 3, D3 Geo, TopoJSON                                        |
+| Daten               | Papa Parse, eigene Ländertabelle mit ISO-Codes                      |
+| Build               | Vite 8                                                              |
+| Qualität            | ESLint 10 mit Typinformationen, Prettier, Vitest 5, Playwright, axe |
 
 ```text
-.
-├── docs/
-│   └── screenshots/              # README-Showcase der React-App
-├── legacy/                       # Archivierte frühere Streamlit-Anwendung
-│   ├── covid_dashboard.py
-│   ├── requirements.txt
-│   └── screen_*.png
-├── src/
-│   ├── components/
-│   │   ├── ComparisonChart.tsx   # Länder- und Kontinentvergleich
-│   │   ├── HeatmapPanel.tsx      # Zeit-/Ländermatrix
-│   │   ├── SpreadMap.tsx         # Interaktive Weltkarte
-│   │   └── TrendChart.tsx        # Einzelne Zeitreihe
-│   ├── data/
-│   │   ├── analytics.ts          # Aggregationen, Rankings und CSV
-│   │   ├── analytics.test.ts
-│   │   ├── covid.ts              # Abruf, Parsing und Aufbereitung
-│   │   ├── covid.test.ts
-│   │   ├── geography.ts          # Länderabgleich und Geografie-Helfer
-│   │   └── geography.test.ts
-│   ├── types/
-│   │   └── world-atlas.d.ts      # Typdeklaration für world-atlas
-│   ├── App.tsx                   # App-Zustand, Navigation und Seitenkomposition
-│   ├── main.tsx                  # React-Einstiegspunkt
-│   ├── styles.css                # Designsystem und responsive Layouts
-│   └── types.ts                  # Gemeinsame Domänentypen
-├── index.html
-├── package.json
-├── package-lock.json
-├── eslint.config.js
-├── tsconfig*.json
-├── vite.config.ts
-└── vitest.config.ts
+src/
+├── app/        Zustand in der URL, Navigation, Filter
+├── features/   Die sechs Ansichten
+├── domain/     Archiv laden und prüfen, Länder, Auswertung. Ohne React
+├── ui/         Wiederverwendbare Bausteine und Diagrammteile
+├── lib/        Formate, Farben, Download
+└── styles/     Tokens, Grundlagen, Layout, Komponenten
+e2e/            Browser-Tests
+legacy/         Frühere Streamlit-Anwendung
 ```
+
+Aufbau und Entscheidungen beschreibt [docs/architecture.md](docs/architecture.md). Regeln für
+Änderungen stehen in [CONTRIBUTING.md](CONTRIBUTING.md), Hinweise zur Sicherheit in
+[SECURITY.md](SECURITY.md), alle Neuerungen im [CHANGELOG.md](CHANGELOG.md).
 
 ## Daten, Methodik und Grenzen
 
-- **Quelle:** [CSSE COVID-19 Data Repository](https://github.com/CSSEGISandData/COVID-19), Johns Hopkins University.
-- **Zeitraum:** 22. Januar 2020 bis 9. März 2023. Das Archiv wurde eingestellt; neuere Werte werden nicht geliefert.
-- **Netzwerk:** Die CSV-Dateien werden zur Laufzeit direkt vom Browser geladen. Für den ersten Datenabruf ist eine Internetverbindung erforderlich.
-- **Tageswerte:** Neue Fälle sind Differenzen kumulierter Werte. Nachträgliche Korrekturen können deshalb negative Tageswerte erzeugen.
-- **Aktive Fälle:** Rechnerische Ableitung aus bestätigten Fällen, Todesfällen und Genesenen; die Genesenen-Zeitreihe ist in späteren Jahren lückenhaft.
-- **Vergleichbarkeit:** Erfassungs- und Meldeverfahren unterscheiden sich nach Land und Zeitraum. Internationale Vergleiche sind daher nur eingeschränkt belastbar.
-- **Einsatzgrenze:** Die Anwendung ist ausschließlich zur explorativen Auswertung historischer Daten gedacht und kein medizinisches Entscheidungsinstrument.
+- **Quelle:** [CSSE COVID-19 Data Repository](https://github.com/CSSEGISandData/COVID-19) der Johns
+  Hopkins University, festgelegt auf den letzten Commit des Archivs.
+- **Zeitraum:** 22. Januar 2020 bis 9. März 2023. Neuere Werte gibt es nicht.
+- **Neue Fälle** sind die Differenz zweier Tage. Korrekturen der Länder können negative Werte ergeben.
+- **Genesene** wurden nur bis zum 4. August 2021 erfasst, in einigen Ländern kürzer oder nie. Danach
+  steht „k. A.“ statt einer Null.
+- **Aktive Fälle** sind bestätigte Fälle minus Todesfälle minus Genesene und haben dieselbe Lücke.
+- **Summen** über mehrere Länder enthalten nur Länder mit Meldung.
+- **Vergleiche** zwischen Ländern sind nur eingeschränkt belastbar, weil sie unterschiedlich testen
+  und melden.
+- Die Anwendung ist **kein medizinisches Entscheidungsinstrument**.
 
-Die Quelldaten sind laut Repository unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) verfügbar. Beachte die dortigen Attributionsbedingungen. Die hier beschriebene Projektlizenz ersetzt keine Lizenzbedingungen der Daten, Bibliotheken oder Kartendaten.
-
-## Tests und Qualität
-
-Die Vitest-Suites prüfen die CSV-/Datumsverarbeitung, Analytics und Geografie-Helfer. Die Tests laufen lokal und benötigen keinen Live-Aufruf der Datenquelle.
-
-```bash
-npm run lint
-npm test
-npm run build
-```
+Die Quelldaten stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die
+Projektlizenz ersetzt keine Lizenzbedingungen der Daten, Bibliotheken oder Kartendaten.
 
 ## Lizenz
 
