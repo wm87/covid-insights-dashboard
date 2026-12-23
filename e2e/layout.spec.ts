@@ -43,7 +43,7 @@ for (const view of VIEWS) {
           ...document.querySelectorAll("button, summary, select, input, nav a, .text-link"),
         ]
           .filter(isVisible)
-          .map((element) => element.closest(".checkbox, .search-field") ?? element)
+          .map((element) => element.closest(".checkbox") ?? element)
           .filter((element) => {
             const { width: inline, height: block } = element.getBoundingClientRect();
             return inline < minimum || block < minimum;

@@ -43,7 +43,7 @@ function createStory(dataset: CovidDataset) {
 export default function StoryView({ dataset, state, update, heading, status }: StoryViewProps) {
   const story = useMemo(() => (dataset ? createStory(dataset) : null), [dataset]);
   const stageRef = useRef<HTMLDivElement>(null);
-  const dateRef = useRef<HTMLParagraphElement>(null);
+  const dateRef = useRef<HTMLElement>(null);
   const confirmedRef = useRef<HTMLElement>(null);
   const deathsRef = useRef<HTMLElement>(null);
   const countriesRef = useRef<HTMLElement>(null);
@@ -94,8 +94,9 @@ export default function StoryView({ dataset, state, update, heading, status }: S
       {story && dataset ? (
         <>
           <div aria-live={player.isPlaying ? "off" : "polite"} className="story-chapter">
-            <p className="story-date" ref={dateRef} />
             <div className="story-text" key={player.stop}>
+              {/* The day this text is about. Time passes below, together with the figures. */}
+              <p className="story-date">{formatDate(chapter.date)}</p>
               <h2>{chapter.title}</h2>
               <p>{chapter.getText(story.data.getFacts(chapterDay))}</p>
               {chapter.source && (
@@ -106,20 +107,25 @@ export default function StoryView({ dataset, state, update, heading, status }: S
             </div>
           </div>
 
-          <dl className="story-figures">
-            <div>
-              <dt>Bestätigte Fälle</dt>
-              <dd ref={confirmedRef} />
-            </div>
-            <div>
-              <dt>Todesfälle</dt>
-              <dd ref={deathsRef} />
-            </div>
-            <div>
-              <dt>Betroffene Länder</dt>
-              <dd ref={countriesRef} />
-            </div>
-          </dl>
+          <div className="story-status">
+            <p>
+              Stand <strong ref={dateRef} />
+            </p>
+            <dl className="story-figures">
+              <div>
+                <dt>Bestätigte Fälle</dt>
+                <dd ref={confirmedRef} />
+              </div>
+              <div>
+                <dt>Todesfälle</dt>
+                <dd ref={deathsRef} />
+              </div>
+              <div>
+                <dt>Betroffene Länder</dt>
+                <dd ref={countriesRef} />
+              </div>
+            </dl>
+          </div>
 
           <div className="story-player">
             <StoryScrubber

@@ -17,6 +17,10 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Zeitachsen wiederholten bei kurzen Zeiträumen denselben Monat.
 - „Daten neu laden“ war während des Ladens nicht mit der Tastatur erreichbar.
 - Auf Tablets nahm die Navigation zu viel Platz ein, auf kleinen Handys ragten Beschriftungen heraus.
+- In der Zeitreise lief das Datum über dem Text weiter, während der Text noch vom Kapitel sprach. Jetzt
+  gehört das Kapiteldatum zum Text und das laufende Datum zu den Zahlen.
+- Der Regler der Zeitreise sprang durch Rundungsfehler an manchen Tagen auf den Vortag zurück.
+- Suchfelder reagierten nur in der Mitte auf Tippen und Klicken.
 - In dunklen Zellen der Heatmap blitzten Reste der verborgenen Zahlen auf.
 - Auf mittelgroßen Bildschirmen nutzten Zeitverlauf und Ländervergleich nur die halbe Breite.
 

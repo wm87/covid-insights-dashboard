@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { expect, test } from "./fixtures";
+import { expect, openView, test } from "./fixtures";
 
 test("a filtered view can be shared and survives a reload", async ({ page }) => {
   await page.goto("./?view=overview");
@@ -62,4 +62,15 @@ test("no request leaves the page except for the archive", async ({ page }) => {
   expect([...origins].sort()).toEqual(
     [new URL(page.url()).origin, "https://raw.githubusercontent.com"].sort(),
   );
+});
+
+test("the whole frame of a search field reacts to a click", async ({ page }) => {
+  await openView(page, "countries");
+  const search = page.getByRole("searchbox");
+  const box = await search.boundingBox();
+  if (!box) throw new Error("The search field has no size.");
+  expect(box.height).toBeGreaterThanOrEqual(40);
+  // On the icon, near the lower edge.
+  await page.mouse.click(box.x + 16, box.y + box.height - 3);
+  await expect(search).toBeFocused();
 });
