@@ -182,11 +182,18 @@ describe("navigation", () => {
     expect(window.location.search).toBe("");
   });
 
-  it("collapses the labels of the side navigation", async () => {
+  it.each([
+    ["wide", false, "true", "false"],
+    ["narrow", true, "false", "true"],
+  ])("starts to suit a %s screen and follows the toggle", async (_, matches, before, after) => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (media) => Object.assign(new EventTarget(), { matches, media }) as MediaQueryList,
+    );
     const user = await openDashboard();
-    const toggle = screen.getByRole("button", { name: "Beschriftung der Navigation" });
+    const toggle = screen.getByRole("button", { name: "Breite Navigation" });
+    expect(toggle).toHaveAttribute("aria-expanded", before);
     await user.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-expanded", after);
   });
 
   it("explains where the data comes from", async () => {

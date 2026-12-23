@@ -11,11 +11,15 @@ export function ScaleLegend({ stops, maximum, isLogarithmic }: ScaleLegendProps)
   const minimum = scaleMinimum(maximum, isLogarithmic);
   return (
     <div className="scale-legend">
-      <span>{minimum > 0 ? `bis ${formatCompact(minimum)}` : "0"}</span>
-      <span className="scale-gradient" style={{ backgroundImage: toGradient(stops) }} />
-      <span>{formatCompact(maximum)}</span>
-      <span className="missing-swatch" />
-      <span>keine Daten</span>
+      <span>
+        {minimum > 0 ? `bis ${formatCompact(minimum)}` : "0"}
+        <span className="scale-gradient" style={{ backgroundImage: toGradient(stops) }} />
+        {formatCompact(maximum)}
+      </span>
+      <span>
+        <span className="missing-swatch" />
+        keine Daten
+      </span>
     </div>
   );
 }

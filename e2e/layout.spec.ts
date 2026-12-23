@@ -1,3 +1,4 @@
+import { VIEWS } from "../src/app/dashboardState";
 import { expect, test } from "./fixtures";
 
 /** Around every breakpoint, plus the narrowest width that WCAG 1.4.10 asks for. */
@@ -22,4 +23,78 @@ test("nothing scrolls sideways except for wide tables", async ({ page }, { proje
     );
     expect(offenders, `at ${width} px`).toEqual([]);
   }
+});
+
+/** WCAG 2.5.8. */
+const MIN_TARGET_SIZE = 24;
+
+for (const view of VIEWS) {
+  test(`${view} is easy to tap and keeps labels in place`, async ({ page }, { project }) => {
+    test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
+    await page.goto(`./?view=${view}&metric=newConfirmed`);
+    await expect(page.locator(".panel").first()).toBeVisible();
+    await expect(page.getByRole("progressbar")).toHaveCount(0);
+
+    for (const width of [320, 375, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const problems = await page.evaluate((minimum) => {
+        const isVisible = (element: Element) => element.getClientRects().length > 0;
+        const describe = (element: Element) => element.textContent.trim() || element.tagName;
+
+        const tooSmall = [
+          ...document.querySelectorAll("button, summary, select, input, nav a, .text-link"),
+        ]
+          .filter(isVisible)
+          .map((element) => element.closest(".checkbox, .search-field") ?? element)
+          .filter((element) => {
+            const { width: inline, height: block } = element.getBoundingClientRect();
+            return inline < minimum || block < minimum;
+          })
+          .map((element) => `too small: ${describe(element)}`);
+
+        const spilling = [...document.querySelectorAll("nav a span")]
+          .filter(isVisible)
+          .filter((label) => {
+            const inner = label.getBoundingClientRect();
+            const outer = label.closest("a")?.getBoundingClientRect() ?? inner;
+            return inner.left < outer.left || inner.right > outer.right;
+          })
+          .map((label) => `spills over: ${describe(label)}`);
+
+        return [...tooSmall, ...spilling];
+      }, MIN_TARGET_SIZE);
+      expect(problems, `at ${width} px`).toEqual([]);
+    }
+  });
+}
+
+test("the metric cards always form complete rows", async ({ page }, { project }) => {
+  test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
+  await page.goto("./");
+  const cards = page.locator(".metric-card");
+  await expect(cards).toHaveCount(4);
+
+  for (const width of [...WIDTHS, 375, 820, 900]) {
+    await page.setViewportSize({ width, height: 900 });
+    const tops = await cards.evaluateAll((all) =>
+      all.map((card) => card.getBoundingClientRect().y),
+    );
+    const firstRow = tops.filter((top) => top === tops[0]).length;
+    expect([1, 2, 4], `at ${width} px`).toContain(firstRow);
+  }
+});
+
+test("a tablet leaves enough room for the content", async ({ page }, { project }) => {
+  test.skip(project.name === "mobile", "The width is set here, one project is enough.");
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto("./?view=map");
+  await expect(page.locator(".world-map svg")).toBeVisible();
+
+  const main = await page.locator("main").boundingBox();
+  expect(main?.width).toBeGreaterThan(600);
+
+  const play = await page.getByRole("button", { name: "Abspielen" }).boundingBox();
+  const date = await page.locator("output").boundingBox();
+  const middle = (box: typeof play) => (box ? box.y + box.height / 2 : NaN);
+  expect(Math.abs(middle(play) - middle(date))).toBeLessThan(4);
 });
