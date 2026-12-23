@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import readme from "../../README.md?raw";
 import {
   DEFAULT_STATE,
   parseDashboardState,
@@ -40,6 +41,21 @@ describe("dashboard state in the URL", () => {
   it("can represent an empty comparison", () => {
     const search = serializeDashboardState({ ...DEFAULT_STATE, comparison: [null, null] });
     expect(parseDashboardState(search).comparison.every((slot) => slot === null)).toBe(true);
+  });
+});
+
+describe("demo links in the README", () => {
+  const links = [...readme.matchAll(/covid-insights-dashboard\/(\?[^)\s"]+)/g)].map(
+    ([, query = ""]) => query,
+  );
+
+  it("finds the links", () => {
+    expect(links.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it.each(links)("%s opens exactly the view it promises", (query) => {
+    const understood = new URLSearchParams(serializeDashboardState(parseDashboardState(query)));
+    expect(Object.fromEntries(understood)).toEqual(Object.fromEntries(new URLSearchParams(query)));
   });
 });
 

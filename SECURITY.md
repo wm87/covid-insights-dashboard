@@ -23,3 +23,6 @@ HTTP-Header und gehören in die Konfiguration des Webservers:
 Content-Security-Policy: frame-ancestors 'none'
 X-Content-Type-Options: nosniff
 ```
+
+GitHub Pages erlaubt keine eigenen Header. Für die Live-Demo ist das vertretbar, weil sie weder
+Anmeldung noch Formulare mit Folgen enthält.

@@ -5,7 +5,7 @@ const WIDTHS = [320, 767, 768, 1004, 1023, 1024, 1440];
 
 test("nothing scrolls sideways except for wide tables", async ({ page }, { project }) => {
   test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
-  await page.goto("/?view=trends");
+  await page.goto("./?view=trends");
   await expect(page.locator(".recharts-surface").first()).toBeVisible();
 
   for (const width of WIDTHS) {

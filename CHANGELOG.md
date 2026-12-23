@@ -23,6 +23,7 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Bedienung per Tastatur und Screenreader nach WCAG 2.2 AA, automatisch geprüft.
 - Wiederholung bei Netzwerkfehlern und eine verständliche Meldung, wenn eine Ansicht abstürzt.
 - Tests für Fachlogik, App und Browser, CI, CodeQL und Dependabot.
+- Live-Demo auf GitHub Pages, automatisch veröffentlicht nach bestandenen Tests.
 
 ### Geändert
 

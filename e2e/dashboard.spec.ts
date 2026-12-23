@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "./fixtures";
 
 test("a filtered view can be shared and survives a reload", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page.getByRole("combobox", { name: "Land" }).selectOption("Deutschland");
   await page.getByRole("combobox", { name: "Kennzahl" }).selectOption("Todesfälle");
   await page.getByRole("link", { name: "Verlauf" }).click();
@@ -17,21 +17,21 @@ test("a filtered view can be shared and survives a reload", async ({ page }) => 
 });
 
 test("charts draw lines for every compared country", async ({ page }) => {
-  await page.goto("/?view=trends&compare=US,IN,DE");
+  await page.goto("./?view=trends&compare=US,IN,DE");
   await expect(page.locator(".recharts-line-curve")).toHaveCount(3);
   await page.locator(".recharts-surface").first().hover();
   await expect(page.locator(".chart .tooltip")).toContainText("Indien");
 });
 
 test("the map leads to the country behind a shape", async ({ page }) => {
-  await page.goto("/?view=map");
+  await page.goto("./?view=map");
   await page.locator('[data-shape="076"]').click();
   await expect(page).toHaveURL(/country=BR/);
   await expect(page.getByRole("combobox", { name: "Land" })).toHaveValue("BR");
 });
 
 test("the export contains the chosen country and period", async ({ page }) => {
-  await page.goto("/?country=DE&from=2021-09-01");
+  await page.goto("./?country=DE&from=2021-09-01");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Als CSV exportieren" }).click();
   const download = await downloadPromise;
@@ -41,12 +41,14 @@ test("the export contains the chosen country and period", async ({ page }) => {
   expect(lines[1]).toMatch(/^2021-09-01,Germany,\d+,\d+,\d+,,$/);
 });
 
-test("no request leaves the page except for the archive", async ({ page, baseURL }) => {
+test("no request leaves the page except for the archive", async ({ page }) => {
   const origins = new Set<string>();
   page.on("request", (request) => {
     if (request.url().startsWith("http")) origins.add(new URL(request.url()).origin);
   });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("heading", { name: "Bestätigte Fälle", exact: true })).toBeVisible();
-  expect([...origins].sort()).toEqual([baseURL, "https://raw.githubusercontent.com"].sort());
+  expect([...origins].sort()).toEqual(
+    [new URL(page.url()).origin, "https://raw.githubusercontent.com"].sort(),
+  );
 });

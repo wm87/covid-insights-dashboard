@@ -1,72 +1,94 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="72" height="72" alt="" />
+
 # COVID Insights
 
-**Ein responsives Analyse-Dashboard für historische COVID-19-Zeitreihen.**
+**Drei Jahre Pandemie erkunden: Fälle, Verläufe und Weltkarte für 201 Länder und Einheiten**
 
-COVID Insights macht globale und länderspezifische Verläufe in Charts, Heatmap und Weltkarte explorierbar. Der Fokus liegt auf nachvollziehbaren Kennzahlen, sichtbaren Datenlimits und einer Oberfläche, die auf Desktop und Mobilgeräten funktioniert.
+[![Live-Demo](https://img.shields.io/website?url=https%3A%2F%2Fwm87.github.io%2Fcovid-insights-dashboard%2F&label=Live-Demo&up_message=online&down_message=offline&style=flat-square)](https://wm87.github.io/covid-insights-dashboard/)
+[![CI](https://img.shields.io/github/actions/workflow/status/wm87/covid-insights-dashboard/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/wm87/covid-insights-dashboard/actions/workflows/ci.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/wm87/covid-insights-dashboard/codeql.yml?branch=main&label=CodeQL&style=flat-square)](https://github.com/wm87/covid-insights-dashboard/actions/workflows/codeql.yml)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2_AA-automatisch_gepr%C3%BCft-5667e8?style=flat-square)](e2e/accessibility.spec.ts)
+[![Lizenz](https://img.shields.io/badge/Lizenz-Test_und_Evaluierung-5a6478?style=flat-square)](LICENSE)
 
-> **Historisches Archiv, kein Live-Monitoring.** Die Zeitreihen des Johns-Hopkins-CSSE-Archivs enden am **9. März 2023**. Diese Anwendung ist weder ein aktueller Lagebericht noch für medizinische oder klinische Entscheidungen bestimmt.
+### [Live-Demo öffnen](https://wm87.github.io/covid-insights-dashboard/)
 
-## Einblicke
+[Schnellstart](#schnellstart) · [Funktionen](#funktionen) · [Architektur](docs/architecture.md) · [Mitarbeiten](CONTRIBUTING.md) · [Änderungen](CHANGELOG.md)
 
-### Übersicht
+<a href="https://wm87.github.io/covid-insights-dashboard/">
+  <img src="docs/screenshots/overview-desktop.png" width="900" alt="Übersicht mit Kennzahlen, Verlauf und Länderrangliste. Ein Klick öffnet die Live-Demo." />
+</a>
 
-![Übersicht mit Kennzahlen, Verlauf und Länderrangliste](docs/screenshots/overview-desktop.png)
+</div>
 
-### Verlauf im Vergleich
+> [!IMPORTANT]
+> **Historisches Archiv, kein Live-Monitoring.** Die Daten der Johns Hopkins University enden am 9. März 2023. Sie eignen sich nicht für medizinische Entscheidungen.
 
-![Neue Fälle pro Tag für fünf Länder im 7-Tage-Mittel](docs/screenshots/trends-desktop.png)
+## Direkt einsteigen
 
-### Weltkarte
+Jede Ansicht hat eine eigene Adresse. Diese Links öffnen die Live-Demo mit fertiger Auswahl:
 
-![Weltkarte mit bestätigten Fällen je Land](docs/screenshots/world-map-desktop.png)
+| Frage                                    | Ansicht                                                                                                                                                        |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wie verlief die Pandemie in Deutschland? | [Übersicht Deutschland](https://wm87.github.io/covid-insights-dashboard/?metric=newConfirmed&country=DE)                                                       |
+| Wen traf die Omikron-Welle wann?         | [Vier Länder im Vergleich](https://wm87.github.io/covid-insights-dashboard/?view=trends&metric=newConfirmed&from=2021-12-01&to=2022-05-31&compare=DE,FR,IT,GB) |
+| Wo gab es die meisten Todesfälle?        | [Weltkarte](https://wm87.github.io/covid-insights-dashboard/?view=map&metric=deaths)                                                                           |
+| Wann hatten die Länder ihre Wellen?      | [Heatmap](https://wm87.github.io/covid-insights-dashboard/?view=heatmap&metric=newConfirmed)                                                                   |
+| Wie unterscheiden sich die Kontinente?   | [Kontinente im Verlauf](https://wm87.github.io/covid-insights-dashboard/?view=trends&metric=deaths&group=continent)                                            |
 
-### Heatmap
+## Funktionen
 
-![Heatmap der neuen Fälle je Land und Woche](docs/screenshots/heatmap-desktop.png)
+- **Sechs Ansichten:** Übersicht, Verlauf, Heatmap, Karte, Länder und Quellen, alle mit denselben
+  Filtern für Land, Kennzahl und Zeitraum.
+- **Teilbar:** Die Auswahl steht in der Adresse. Links, Lesezeichen und die Zurück-Taste
+  funktionieren wie erwartet.
+- **Ehrlich bei Lücken:** Nicht gemeldete Werte heißen „k. A.“ und werden nie als null gerechnet.
+- **Für alle bedienbar:** Tastatur, Screenreader und Handy. Jedes Diagramm gibt es auch als Tabelle,
+  die Linienfarben sind auf Farbfehlsichtigkeit geprüft.
+- **Zum Weiterrechnen:** CSV-Export für ein Land oder die ganze Welt.
+- **Datensparsam:** Kein Konto, keine Cookies, kein Tracking. Außer der Seite selbst werden nur die
+  Quelldaten von GitHub geladen.
 
-### Auf dem Handy
-
-![Übersicht für Deutschland auf dem Handy](docs/screenshots/overview-mobile.png)
-
-## Warum dieses Projekt?
-
-Historische Fallzahlen sind leicht misszuverstehen, wenn Datenstand, Meldekorrekturen und methodische Grenzen nicht sichtbar sind. COVID Insights stellt deshalb nicht nur Kurven dar: Es verbindet Zeit, Geografie und Kennzahlen mit direkter Quellenangabe und erklärt, was die Daten aussagen – und was nicht.
-
-Das Projekt ist zugleich ein technisches Beispiel für eine typisierte, clientseitige Datenpipeline und mehrere interaktive Visualisierungen ohne eigenes Backend.
-
-## Funktionsumfang
-
-| Ansicht       | Was du dort findest                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------- |
-| **Übersicht** | Kennzahlen, Verlauf und Rangliste, weltweit oder für ein Land                                           |
-| **Verlauf**   | Bis zu acht Länder oder alle Kontinente im Vergleich                                                    |
-| **Heatmap**   | Wochenwerte der 20 Länder mit den höchsten Zahlen, vier Farbschemata, lineare oder logarithmische Skala |
-| **Karte**     | Flächen, Kreise oder Punkte, nach Land oder Kontinent, mit Zeitleiste zum Abspielen                     |
-| **Länder**    | Vollständige, durchsuchbare Rangliste für den gewählten Tag                                             |
-| **Quellen**   | Herkunft, Methodik und Grenzen der Daten                                                                |
-
-Land, Kennzahl und Zeitraum gelten für alle Ansichten und stehen in der Adresse. Jede Auswahl lässt
-sich deshalb als Link teilen, zum Beispiel `?view=trends&metric=deaths&compare=DE,FR,IT`. Die Daten
-der Auswahl lassen sich als CSV exportieren, und jedes Diagramm gibt es auch als Tabelle.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/trends-desktop.png" alt="Neue Fälle pro Tag für fünf Länder im 7-Tage-Mittel" /></td>
+    <td width="50%"><img src="docs/screenshots/world-map-desktop.png" alt="Weltkarte mit bestätigten Fällen je Land" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Verlauf</strong>: bis zu acht Länder oder alle Kontinente</td>
+    <td align="center"><strong>Karte</strong>: mit Zeitleiste zum Abspielen</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/heatmap-desktop.png" alt="Heatmap der neuen Fälle je Land und Woche" /></td>
+    <td width="50%" align="center"><img src="docs/screenshots/overview-mobile.png" width="240" alt="Übersicht für Deutschland auf dem Handy" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Heatmap</strong>: 20 Länder, Woche für Woche</td>
+    <td align="center"><strong>Handy</strong>: Navigation in Daumennähe</td>
+  </tr>
+</table>
 
 ## Schnellstart
 
-Benötigt werden Node.js **22.22.2+**, **24.15+** oder **26+** und eine Internetverbindung für die
-Daten. API-Schlüssel oder eine `.env`-Datei gibt es nicht.
+Benötigt wird Node.js **22.22.2+**, **24.15+** oder **26+**. API-Schlüssel oder eine `.env`-Datei
+gibt es nicht.
 
 ```bash
+git clone https://github.com/wm87/covid-insights-dashboard.git
+cd covid-insights-dashboard
 npm ci
 npm run dev
 ```
 
-| Befehl                     | Zweck                                                       |
-| -------------------------- | ----------------------------------------------------------- |
-| `npm run dev`              | Entwicklungsserver                                          |
-| `npm run build`            | Typen prüfen und Produktionsdateien in `dist/` erzeugen     |
-| `npm run preview`          | Produktionsbuild lokal ansehen                              |
-| `npm run check`            | Format, Lint, Typen und Tests mit Abdeckung                 |
-| `npm run test:e2e`         | Browser-Tests am Produktionsbuild, inklusive WCAG-Prüfung   |
-| `npm run docs:screenshots` | Bilder für dieses README neu erzeugen, nach `npm run build` |
+| Befehl                     | Zweck                                                     |
+| -------------------------- | --------------------------------------------------------- |
+| `npm run dev`              | Entwicklungsserver starten                                |
+| `npm run build`            | Typen prüfen und Produktionsdateien in `dist/` erzeugen   |
+| `npm run preview`          | Produktionsbuild lokal ansehen                            |
+| `npm run check`            | Format, Lint, Typen und Tests mit Abdeckung               |
+| `npm run test:e2e`         | Browser-Tests am Produktionsbuild, inklusive WCAG-Prüfung |
+| `npm run docs:screenshots` | Bilder dieser Seite neu erzeugen, nach `npm run build`    |
 
 ## Technik
 
@@ -77,6 +99,16 @@ npm run dev
 | Daten               | Papa Parse, eigene Ländertabelle mit ISO-Codes                      |
 | Build               | Vite 8                                                              |
 | Qualität            | ESLint 10 mit Typinformationen, Prettier, Vitest 5, Playwright, axe |
+
+Die Anwendung läuft vollständig im Browser. Sie lädt drei CSV-Dateien, prüft sie und rechnet lokal:
+
+```mermaid
+flowchart LR
+  archive["Johns-Hopkins-Archiv<br/>3 CSV-Dateien"] --> check["Prüfen und<br/>Lücken kennzeichnen"]
+  check --> analytics["Auswerten"]
+  url["Adresse<br/>Ansicht und Filter"] --> views["Sechs Ansichten"]
+  analytics --> views
+```
 
 ```text
 src/
@@ -90,9 +122,15 @@ e2e/            Browser-Tests
 legacy/         Frühere Streamlit-Anwendung
 ```
 
-Aufbau und Entscheidungen beschreibt [docs/architecture.md](docs/architecture.md). Regeln für
-Änderungen stehen in [CONTRIBUTING.md](CONTRIBUTING.md), Hinweise zur Sicherheit in
-[SECURITY.md](SECURITY.md), alle Neuerungen im [CHANGELOG.md](CHANGELOG.md).
+Die Entscheidungen dahinter erklärt [docs/architecture.md](docs/architecture.md).
+
+## Qualität und Veröffentlichung
+
+Jede Änderung durchläuft in der CI Format, Lint, Typprüfung, Tests unter drei Node-Versionen,
+Browser-Tests auf Desktop und Handy, eine WCAG-Prüfung aller Ansichten, CodeQL und eine Prüfung neuer
+Abhängigkeiten. Nach einem Push auf `main` geht der getestete Build automatisch als
+[Live-Demo](https://wm87.github.io/covid-insights-dashboard/) online. Sicherheitslücken meldest du bitte wie in [SECURITY.md](SECURITY.md)
+beschrieben.
 
 ## Daten, Methodik und Grenzen
 

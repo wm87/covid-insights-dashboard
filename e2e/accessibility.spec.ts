@@ -6,7 +6,7 @@ const WCAG_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-p
 
 for (const view of VIEWS) {
   test(`${view} meets WCAG AA and fits the screen`, async ({ page }) => {
-    await page.goto(`/?view=${view}&country=DE`);
+    await page.goto(`./?view=${view}&country=DE`);
     await expect(page.locator(".panel").first()).toBeVisible();
     await expect(page.getByRole("progressbar")).toHaveCount(0);
 
@@ -22,7 +22,7 @@ for (const view of VIEWS) {
 }
 
 test("the keyboard reaches the content without passing the navigation", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Zum Inhalt springen" })).toBeFocused();
   await page.keyboard.press("Enter");

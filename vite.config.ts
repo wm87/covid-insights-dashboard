@@ -32,6 +32,8 @@ function contentSecurityPolicy(): Plugin {
 }
 
 export default defineConfig({
+  // Relative URLs, so that the build works on any path, such as a GitHub Pages project site.
+  base: "./",
   plugins: [react(), contentSecurityPolicy()],
   // Inlined fonts would be `data:` URLs, which the policy rejects.
   build: { assetsInlineLimit: 0 },

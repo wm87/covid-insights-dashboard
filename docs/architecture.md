@@ -54,6 +54,12 @@ Die Umrisse ändern sich nie. Sie werden einmal beim Laden berechnet, danach wec
 Karte ist für Screenreader ein Bild mit Beschreibung, damit die Tastatur nicht durch 177 Flächen
 muss. Dieselben Werte stehen in der Ansicht Länder.
 
+### Veröffentlicht wird nur, was getestet ist
+
+Die CI lädt nach einem Push auf `main` genau den Build zu GitHub Pages hoch, der vorher alle
+Browser-Tests bestanden hat. Diese Tests laufen unter demselben Unterpfad wie die echte Seite. Nur
+der letzte Schritt darf schreiben, und er führt keinen Code aus dem Projekt aus.
+
 ### Zwei TypeScript-Versionen
 
 TypeScript 7 prüft und baut. `typescript-eslint` benötigt noch die Programmierschnittstelle von
