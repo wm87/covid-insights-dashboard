@@ -98,3 +98,36 @@ test("a tablet leaves enough room for the content", async ({ page }, { project }
   const middle = (box: typeof play) => (box ? box.y + box.height / 2 : NaN);
   expect(Math.abs(middle(play) - middle(date))).toBeLessThan(4);
 });
+
+/** Weeks in the real archive. The test archive is too short to fill the heatmap. */
+const ARCHIVE_WEEKS = 164;
+/** Media queries ignore the scroll bar of a desktop window, although it takes up room. */
+const SCROLLBAR_WIDTH = 17;
+
+test("the heatmap shows the whole archive from tablet size on", async ({ page }, { project }) => {
+  test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
+  await page.goto("./?view=heatmap");
+  await expect(page.locator(".heatmap")).toBeVisible();
+  await page.locator(".heatmap").evaluate((table, weeks) => {
+    table.style.setProperty("--columns", String(weeks));
+  }, ARCHIVE_WEEKS);
+
+  for (const scrollbar of [0, SCROLLBAR_WIDTH]) {
+    await page.locator("body").evaluate((body, inset) => {
+      body.style.paddingInlineEnd = `${inset}px`;
+    }, scrollbar);
+    for (let width = 768; width <= 1600; width += 32) {
+      await page.setViewportSize({ width, height: 900 });
+      // The navigation turns into a rail shortly after the window has become narrow.
+      await expect
+        .poll(
+          () =>
+            page
+              .locator(".table-scroll")
+              .evaluate((element) => element.scrollWidth - element.clientWidth),
+          { message: `at ${width} px with a ${scrollbar} px scroll bar`, timeout: 2_000 },
+        )
+        .toBe(0);
+    }
+  }
+});

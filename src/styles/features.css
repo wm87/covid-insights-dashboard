@@ -257,16 +257,19 @@
 /* Without gaps between the weeks, the whole archive fits on a tablet. */
 @container content (width < 65rem) {
   .heatmap {
+    --name-size: 9rem;
+
     min-inline-size: calc(var(--name-size) + var(--columns) * 2.5px);
     border-spacing: 0 1px;
   }
 }
 
-/* On a phone that would be too fine to read, so the table scrolls. */
-@container content (width < 40rem) {
+/*
+ * On a phone that would be too fine to read, so the table scrolls. A tablet-sized window has 39 rem
+ * for the content, even if a scroll bar takes some of its width.
+ */
+@container content (width < 38rem) {
   .heatmap {
-    --name-size: 9rem;
-
     min-inline-size: calc(var(--name-size) + var(--columns) * 4px);
   }
 }
