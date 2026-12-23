@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { DashboardState } from "./dashboardState";
 import { NAVIGATION } from "./navigation";
 import type { UpdateDashboard } from "./useDashboardState";
+import { useMediaQuery } from "./useMediaQuery";
 import { ViewLink } from "./ViewLink";
 
 interface SidebarProps {
@@ -10,9 +11,17 @@ interface SidebarProps {
   readonly update: UpdateDashboard;
 }
 
-/** Side navigation on wide screens. The stylesheet turns the same list into a bottom bar. */
+/** Matches the breakpoint in `layout.css`. */
+const NARROW_SCREEN = "(width < 64rem)";
+
+/**
+ * Side navigation on wide screens, a slim rail on tablets until somebody widens it. On phones the
+ * stylesheet turns the same list into a bottom bar.
+ */
 export function Sidebar({ state, update }: SidebarProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const isNarrow = useMediaQuery(NARROW_SCREEN);
+  const isCollapsed = choice ?? isNarrow;
   const ToggleIcon = isCollapsed ? PanelLeftOpen : PanelLeftClose;
 
   return (
@@ -35,10 +44,10 @@ export function Sidebar({ state, update }: SidebarProps) {
         <button
           aria-controls="primary-navigation"
           aria-expanded={!isCollapsed}
-          aria-label="Beschriftung der Navigation"
+          aria-label="Breite Navigation"
           className="icon-button sidebar-toggle"
           onClick={() => {
-            setIsCollapsed((current) => !current);
+            setChoice(!isCollapsed);
           }}
           type="button"
         >
@@ -53,7 +62,6 @@ export function Sidebar({ state, update }: SidebarProps) {
               <ViewLink
                 aria-current={state.view === view ? "page" : undefined}
                 state={state}
-                title={isCollapsed ? label : undefined}
                 update={update}
                 view={view}
               >

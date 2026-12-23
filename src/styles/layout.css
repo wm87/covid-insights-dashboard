@@ -120,6 +120,9 @@
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--space-4);
+
+    /* Lets the content react to the room it has, whatever the width of the navigation. */
+    container: content / inline-size;
   }
 }
 
@@ -156,9 +159,10 @@
 
 @media (width >= 48rem) {
   .sidebar[data-collapsed="true"] {
-    --sidebar-size: 5rem;
+    --sidebar-size: 5.5rem;
 
     align-items: center;
+    padding-inline: var(--space-2);
 
     & .sidebar-header {
       flex-direction: column;
@@ -168,13 +172,17 @@
       display: none;
     }
 
-    /* Stays available as the name of the link. */
-    & .navigation-label {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+    & .navigation {
+      inline-size: 100%;
+    }
+
+    & .navigation a {
+      flex-direction: column;
+      gap: var(--space-1);
+      justify-content: center;
+      min-block-size: 3.5rem;
+      padding-inline: 0;
+      font-size: var(--text-xs);
     }
   }
 }
@@ -208,7 +216,8 @@
     box-shadow: 0 -2px 12px rgb(28 35 51 / 8%);
 
     & ul {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      /* Longer labels take more room, so that all of them fit on very small phones. */
+      grid-template-columns: repeat(6, auto);
     }
 
     & a {
