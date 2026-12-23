@@ -44,6 +44,17 @@ describe("loading", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("keeps the reload button in reach while loading, without loading twice", async () => {
+    fetchMock.mockImplementation(() => new Promise(() => undefined));
+    render(<App />);
+    const reload = screen.getByRole("button", { name: "Daten neu laden" });
+    reload.focus();
+    expect(reload).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(reload).toHaveAttribute("aria-disabled", "true");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
   it("keeps the loaded data when a reload fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     const user = await openDashboard();
