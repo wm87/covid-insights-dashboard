@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getDateAxisProps } from "./chartTheme";
+import { getDateAxisProps, GRID_PROPS } from "./chartTheme";
 
 const DAY_MS = 86_400_000;
 
@@ -8,6 +8,13 @@ function createPoints(from: string, days: number) {
     date: new Date(Date.parse(from) + day * DAY_MS).toISOString().slice(0, 10),
   }));
 }
+
+describe("GRID_PROPS", () => {
+  it("spares the measuring of a label for every day, because there are no vertical lines", () => {
+    expect(GRID_PROPS.vertical).toBe(false);
+    expect(GRID_PROPS.verticalCoordinatesGenerator()).toEqual([]);
+  });
+});
 
 describe("getDateAxisProps", () => {
   it("labels month starts in long periods", () => {

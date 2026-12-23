@@ -64,6 +64,11 @@ describe("sums and averages", () => {
   it("averages over reported days and never looks into the future", () => {
     expect(trailingAverage([10, 20, null, 40], 3)).toEqual([10, 15, null, 30]);
   });
+
+  it("forgets days, reported or not, as soon as they leave the window", () => {
+    const values = [90, null, 10, 20, 30, null, null, null, 50];
+    expect(trailingAverage(values, 3)).toEqual([90, null, 50, 15, 20, null, null, null, 50]);
+  });
 });
 
 describe("getValueAt", () => {
@@ -91,6 +96,13 @@ describe("getTrend", () => {
 
   it("returns one point per day", () => {
     expect(getTrend(dataset, "confirmed", fullRange)).toHaveLength(10);
+  });
+
+  it("adds up the world exactly as for a single day", () => {
+    for (const metric of ["confirmed", "deaths", "recovered"] as const) {
+      const values = getTrend(dataset, metric, fullRange).map(({ value }) => value);
+      expect(values).toEqual(dates.map((_, index) => getValueAt(dataset, metric, index)));
+    }
   });
 });
 

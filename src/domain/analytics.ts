@@ -45,15 +45,21 @@ export function resolveDateRange(
   return { from: dates[fromIndex] ?? "", to: dates[toIndex] ?? "", fromIndex, toIndex };
 }
 
+function addReported(sum: Observation, value: Observation): Observation {
+  return value === null ? sum : (sum ?? 0) + value;
+}
+
 /** Adds up what was reported. The sum is only unknown when nobody reported anything. */
 export function sumReported(values: Iterable<Observation>): Observation {
   let sum: Observation = null;
-  for (const value of values) if (value !== null) sum = (sum ?? 0) + value;
+  for (const value of values) sum = addReported(sum, value);
   return sum;
 }
 
 function valueAt(countries: readonly CountrySeries[], metric: Metric, index: number): Observation {
-  return sumReported(countries.map((series) => series[metric][index] ?? null));
+  let sum: Observation = null;
+  for (const { [metric]: series } of countries) sum = addReported(sum, series[index] ?? null);
+  return sum;
 }
 
 function seriesBetween(
@@ -62,30 +68,42 @@ function seriesBetween(
   fromIndex: number,
   toIndex: number,
 ): Observation[] {
-  return Array.from({ length: toIndex - fromIndex + 1 }, (_, offset) =>
-    valueAt(countries, metric, fromIndex + offset),
-  );
+  const sums = new Array<Observation>(toIndex - fromIndex + 1).fill(null);
+  // One country after the other instead of day by day. For the whole world that is far quicker.
+  for (const { [metric]: series } of countries) {
+    for (let offset = 0; offset < sums.length; offset += 1) {
+      sums[offset] = addReported(sums[offset] ?? null, series[fromIndex + offset] ?? null);
+    }
+  }
+  return sums;
 }
 
 export function trailingAverage(values: ObservationSeries, windowSize: number): Observation[] {
+  // Counts are whole numbers, so adding and removing them does not build up rounding errors.
+  let sum = 0;
+  let count = 0;
+  const include = (value: Observation, sign: 1 | -1) => {
+    if (value === null) return;
+    sum += sign * value;
+    count += sign;
+  };
   return values.map((value, index) => {
-    if (value === null) return null;
-    const reported = values
-      .slice(Math.max(0, index - windowSize + 1), index + 1)
-      .filter((entry) => entry !== null);
-    return reported.reduce((sum, entry) => sum + entry, 0) / reported.length;
+    include(value, 1);
+    include(values[index - windowSize] ?? null, -1);
+    return value === null ? null : sum / count;
   });
 }
 
 /** Averages with the days before the period, so its first days are not distorted. */
-function averageBetween(
+function valuesAndAverages(
   countries: readonly CountrySeries[],
   metric: Metric,
   { fromIndex, toIndex }: DateRange,
-): Observation[] {
+): { readonly values: Observation[]; readonly averages: Observation[] } {
   const lookBack = Math.min(fromIndex, AVERAGE_WINDOW_DAYS - 1);
   const values = seriesBetween(countries, metric, fromIndex - lookBack, toIndex);
-  return trailingAverage(values, AVERAGE_WINDOW_DAYS).slice(lookBack);
+  const averages = trailingAverage(values, AVERAGE_WINDOW_DAYS);
+  return { values: values.slice(lookBack), averages: averages.slice(lookBack) };
 }
 
 /** All countries for `null`, otherwise the one with that archive name. */
@@ -129,8 +147,8 @@ export function getTrend(
   archiveName: string | null = null,
 ): TrendPoint[] {
   const countries = selectCountries(dataset, archiveName);
-  const averages = averageBetween(countries, metric, range);
-  return seriesBetween(countries, metric, range.fromIndex, range.toIndex).map((value, offset) => ({
+  const { values, averages } = valuesAndAverages(countries, metric, range);
+  return values.map((value, offset) => ({
     date: dataset.dates[range.fromIndex + offset] ?? "",
     value,
     average: averages[offset] ?? null,
@@ -161,7 +179,7 @@ export function getComparison(
   const columns = groups.map(({ key, countries }) => ({
     key,
     values: useAverage
-      ? averageBetween(countries, metric, range)
+      ? valuesAndAverages(countries, metric, range).averages
       : seriesBetween(countries, metric, range.fromIndex, range.toIndex),
   }));
   return dataset.dates.slice(range.fromIndex, range.toIndex + 1).map((date, offset) => ({
