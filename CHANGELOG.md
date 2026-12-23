@@ -38,3 +38,5 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 - `country-data` und `react-simple-maps`, ersetzt durch eine geprüfte Ländertabelle und D3.
 - Profil-Schaltfläche und Nutzeranzeige ohne Funktion.
+- Ungenutzte Python-Pakete der archivierten Anwendung, darunter `orjson` mit bekannten
+  Sicherheitslücken ohne verfügbare Korrektur.
