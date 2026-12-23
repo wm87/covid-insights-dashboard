@@ -20,6 +20,8 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - In der Zeitreise lief das Datum über dem Text weiter, während der Text noch vom Kapitel sprach. Jetzt
   gehört das Kapiteldatum zum Text und das laufende Datum zu den Zahlen.
 - Der Regler der Zeitreise sprang durch Rundungsfehler an manchen Tagen auf den Vortag zurück.
+- Kurz nach einer Veröffentlichung zeigten schon geöffnete oder zwischengespeicherte Seiten statt
+  mancher Ansichten nur eine Fehlermeldung. Jetzt laden sie sich einmal selbst neu.
 - Suchfelder reagierten nur in der Mitte auf Tippen und Klicken.
 - In dunklen Zellen der Heatmap blitzten Reste der verborgenen Zahlen auf.
 - Auf mittelgroßen Bildschirmen nutzten Zeitverlauf und Ländervergleich nur die halbe Breite.

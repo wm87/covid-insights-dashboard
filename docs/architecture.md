@@ -88,6 +88,16 @@ Die CI lädt nach einem Push auf `main` genau den Build zu GitHub Pages hoch, de
 Browser-Tests bestanden hat. Diese Tests laufen unter demselben Unterpfad wie die echte Seite. Nur
 der letzte Schritt darf schreiben, und er führt keinen Code aus dem Projekt aus.
 
+### Alte Seiten erneuern sich selbst
+
+Eine Veröffentlichung ersetzt alle Dateien. Wer die Seite noch offen hat oder ihre Startdatei bis zu zehn
+Minuten im Zwischenspeicher, verlangt danach Bausteine, die es nicht mehr gibt. Scheitert das Laden eines
+Bausteins, fragt `reloadIfOutdated.ts` deshalb die veröffentlichte Startdatei ab. Nennt sie ein anderes
+Hauptskript, lädt sich die Seite neu. Ansicht und Filter stehen in der Adresse und bleiben erhalten.
+
+Neu geladen wird nur, wenn es wirklich eine neuere Version gibt. Das schließt eine Endlosschleife aus, und
+ohne Internet bleibt die Seite mit einer verständlichen Meldung stehen.
+
 ### Zwei TypeScript-Versionen
 
 TypeScript 7 prüft und baut. `typescript-eslint` benötigt noch die Programmierschnittstelle von
