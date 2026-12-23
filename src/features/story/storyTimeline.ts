@@ -28,6 +28,11 @@ export interface StoryTimeline {
 }
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+/** Rounding errors would otherwise turn day 10 into 9.9999, which counts as day 9. */
+function snapToDay(day: number): number {
+  const nearest = Math.round(day);
+  return Math.abs(day - nearest) < 1e-6 ? nearest : day;
+}
 const easeInOut = (progress: number) => (1 - Math.cos(Math.PI * progress)) / 2;
 
 /** Turns stops into a film: time passes evenly between them, while the globe turns smoothly. */
@@ -57,7 +62,7 @@ export function createStoryTimeline(
       const progress = (time - current.departure) / (next.arrival - current.departure);
       const turn = geoInterpolate([...current.focus], [...next.focus]);
       return {
-        day: current.day + (next.day - current.day) * progress,
+        day: snapToDay(current.day + (next.day - current.day) * progress),
         stop: index,
         focus: turn(easeInOut(progress)),
       };

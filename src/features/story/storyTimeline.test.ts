@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { CHAPTERS } from "./chapters";
-import { createStoryTimeline } from "./storyTimeline";
+import { CHAPTERS, type Chapter } from "./chapters";
+import { createStoryTimeline, type StoryStop } from "./storyTimeline";
 
 const timeline = createStoryTimeline([
   { day: 0, focus: [0, 0], travel: 0, hold: 2 },
@@ -20,9 +20,16 @@ describe("createStoryTimeline", () => {
   });
 
   it("finds the moment of every day, so that scrubbing and playing agree", () => {
-    for (let day = 0; day <= 30; day += 1) {
-      expect(timeline.getFrame(timeline.getSecondsAtDay(day)).day).toBeCloseTo(day);
-    }
+    const start = Date.parse(CHAPTERS[0].date);
+    const toStop = ({ date, focus, travel, hold }: Chapter): StoryStop => ({
+      day: (Date.parse(date) - start) / 86_400_000,
+      ...{ focus, travel, hold },
+    });
+    const [first, ...others] = CHAPTERS;
+    const story = createStoryTimeline([toStop(first), ...others.map(toStop)]);
+    const days = Array.from({ length: 1143 }, (_, day) => day);
+    // Exactly, because a day that is a little too small would show the day before.
+    expect(days.map((day) => story.getFrame(story.getSecondsAtDay(day)).day)).toEqual(days);
   });
 
   it("jumps to the beginning of a stop and stays within the story", () => {

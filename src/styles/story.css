@@ -71,19 +71,11 @@
   }
 }
 
-.story-date {
-  margin-block-end: var(--space-3);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: #ffcf8a;
-}
-
 .story-text {
   display: grid;
   gap: var(--space-3);
   /* Keeps the place while the length of the text changes. */
-  min-block-size: 15rem;
+  min-block-size: 17.5rem;
   align-content: start;
 
   & h2 {
@@ -99,6 +91,11 @@
     color: var(--color-text-secondary);
     text-shadow: 0 1px 12px #070b1a;
     text-wrap: pretty;
+  }
+
+  & .story-date {
+    font-weight: 600;
+    color: #ffcf8a;
   }
 
   & .story-source {
@@ -118,6 +115,18 @@
   }
 }
 
+.story-status {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+
+  & strong {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+}
+
 .story-figures {
   display: flex;
   flex-wrap: wrap;
@@ -131,6 +140,7 @@
   & dd {
     font-family: var(--font-heading);
     font-size: var(--text-xl);
+    color: var(--color-text);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
@@ -288,22 +298,26 @@
   .story-chapter {
     align-self: end;
     /* What the text and the controls leave over belongs to the globe. */
-    padding-block-start: clamp(5rem, 100dvh - 37.5rem, 44dvh);
-  }
-
-  .story-date {
-    margin-block-end: var(--space-1);
-    font-size: var(--text-sm);
+    padding-block-start: clamp(2.5rem, 100dvh - 40rem, 44dvh);
   }
 
   .story-text {
     gap: var(--space-2);
-    min-block-size: 11.5rem;
+    min-block-size: 13.25rem;
 
     & p {
       font-size: var(--text-md);
       line-height: 1.45;
     }
+
+    & .story-date {
+      font-size: var(--text-sm);
+    }
+  }
+
+  .story-status {
+    gap: var(--space-1);
+    font-size: var(--text-xs);
   }
 
   .story-figures {
@@ -363,7 +377,7 @@
   }
 
   .story-text {
-    min-block-size: 10rem;
+    min-block-size: 11.75rem;
   }
 }
 
@@ -384,6 +398,18 @@
 }
 
 @container stage (width < 21rem) {
+  .story-figures {
+    gap: var(--space-2);
+
+    & dt {
+      white-space: nowrap;
+    }
+
+    & dd {
+      font-size: var(--text-md);
+    }
+  }
+
   .story-controls {
     gap: var(--space-1);
   }
@@ -396,5 +422,13 @@
 @media (width < 48rem) {
   .stage {
     --stage-inset: calc(var(--bottom-bar-size) + env(safe-area-inset-bottom));
+  }
+}
+
+/* A small laptop leaves little height once the browser has taken its share. */
+@media (width >= 48rem) and (height < 42rem) {
+  .story {
+    gap: var(--space-3);
+    padding-block: var(--space-4);
   }
 }

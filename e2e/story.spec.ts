@@ -48,20 +48,42 @@ test("everything important fits on one screen", async ({ page }, { project }) =>
   test.skip(project.name === "mobile", "The sizes are set here, one project is enough.");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openView(page, "story");
-  for (const [width, height] of [
-    [360, 740],
-    [390, 844],
-    [768, 1024],
-    [1024, 768],
-    [1440, 900],
-  ] as const) {
-    await page.setViewportSize({ width, height });
-    const explore = await page.getByRole("link", { name: "Selbst erkunden" }).boundingBox();
-    const navigation = await page.getByRole("navigation").boundingBox();
-    const isBottomBar = (navigation?.width ?? 0) === width;
-    const limit = isBottomBar ? (navigation?.y ?? 0) : height;
-    const bottom = (explore?.y ?? Infinity) + (explore?.height ?? 0);
-    expect(bottom, `at ${width} x ${height}`).toBeLessThanOrEqual(limit);
+  const next = page.getByRole("button", { name: "Nächstes Kapitel" });
+  const titles = new Set<string>();
+  for (;;) {
+    const title = await page.getByRole("heading", { level: 2 }).innerText();
+    titles.add(title);
+    for (const [width, height] of [
+      [320, 640],
+      [360, 740],
+      [390, 844],
+      [768, 1024],
+      [1024, 768],
+      [1366, 620],
+      [1440, 900],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      const explore = await page.getByRole("link", { name: "Selbst erkunden" }).boundingBox();
+      const navigation = await page.getByRole("navigation").boundingBox();
+      const isBottomBar = (navigation?.width ?? 0) === width;
+      const limit = isBottomBar ? (navigation?.y ?? 0) : height;
+      const bottom = (explore?.y ?? Infinity) + (explore?.height ?? 0);
+      expect(bottom, `${title} at ${width} x ${height}`).toBeLessThanOrEqual(limit);
+    }
+    if ((await next.getAttribute("aria-disabled")) === "true") break;
+    await next.click();
+  }
+  expect(titles.size).toBe(7);
+});
+
+test("the arrow keys move the slider day by day", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openView(page, "story");
+  const slider = page.getByRole("slider", { name: "Zeitpunkt" });
+  await slider.focus();
+  for (let day = 1; day <= 30; day += 1) {
+    await page.keyboard.press("ArrowRight");
+    await expect(slider).toHaveValue(String(day));
   }
 });
 

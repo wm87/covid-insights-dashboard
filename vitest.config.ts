@@ -18,6 +18,8 @@ export default defineConfig({
           environment: "jsdom",
           include: ["src/**/*.test.tsx"],
           setupFiles: ["src/test/setup.ts"],
+          // Has to be longer than the waiting for a single element, see `src/test/setup.ts`.
+          testTimeout: 20_000,
         },
       },
     ],

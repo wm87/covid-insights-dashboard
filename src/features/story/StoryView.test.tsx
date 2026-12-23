@@ -2,7 +2,9 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../app/App";
+import { formatDate } from "../../lib/format";
 import { findFixtureCsv } from "../../test/archiveFixture";
+import { CHAPTERS } from "./chapters";
 
 function preferStillness(isPreferred: boolean) {
   vi.spyOn(window, "matchMedia").mockImplementation(
@@ -53,7 +55,19 @@ describe("the story", () => {
     const slider = await screen.findByRole("slider", { name: "Zeitpunkt" });
     fireEvent.change(slider, { target: { value: "36" } });
     expect(slider).toHaveAttribute("aria-valuetext", "31. Aug. 2021");
+    expect(screen.getByText("Stand")).toHaveTextContent("Stand 31. Aug. 2021");
     expect(getFigure("Betroffene Länder")).toBe("11");
+  });
+
+  it("keeps the date of the chapter while the date of the figures moves on", async () => {
+    preferStillness(true);
+    render(<App />);
+    const slider = await screen.findByRole("slider", { name: "Zeitpunkt" });
+    fireEvent.change(slider, { target: { value: "10" } });
+    const { textContent: title } = screen.getByRole("heading", { level: 2 });
+    const date = CHAPTERS.find((chapter) => chapter.title === title)?.date ?? "";
+    expect(screen.getByText(formatDate(date))).toBeVisible();
+    expect(screen.getByText("Stand")).toHaveTextContent("Stand 5. Aug. 2021");
   });
 
   it("plays by itself, can be stopped, and offers a second showing at the end", async () => {
