@@ -12,7 +12,7 @@ import {
 import type { TrendPoint } from "../../domain/analytics";
 import {
   CHART_MARGIN,
-  DATE_AXIS_PROPS,
+  getDateAxisProps,
   GRID_PROPS,
   VALUE_AXIS_PROPS,
 } from "../../ui/charts/chartTheme";
@@ -40,7 +40,7 @@ export default function TrendChart({ points, label, color, showAverage }: TrendC
           </linearGradient>
         </defs>
         <CartesianGrid {...GRID_PROPS} />
-        <XAxis {...DATE_AXIS_PROPS} />
+        <XAxis {...getDateAxisProps(points)} />
         <YAxis {...VALUE_AXIS_PROPS} />
         <Tooltip
           content={({ active, label: date }) => {

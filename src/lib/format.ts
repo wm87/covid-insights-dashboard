@@ -14,6 +14,11 @@ const dateFormat = new Intl.DateTimeFormat(LOCALE, {
   year: "numeric",
   timeZone: "UTC",
 });
+const dayFormat = new Intl.DateTimeFormat(LOCALE, {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 const monthFormat = new Intl.DateTimeFormat(LOCALE, {
   month: "short",
   year: "2-digit",
@@ -34,6 +39,10 @@ export function formatCompact(value: Observation): string {
 
 export function formatDate(isoDate: string): string {
   return dateFormat.format(toUtcDate(isoDate));
+}
+
+export function formatDay(isoDate: string): string {
+  return dayFormat.format(toUtcDate(isoDate));
 }
 
 export function formatMonth(isoDate: string): string {

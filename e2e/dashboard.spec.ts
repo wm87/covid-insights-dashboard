@@ -23,6 +23,17 @@ test("charts draw lines for every compared country", async ({ page }) => {
   await expect(page.locator(".chart .tooltip")).toContainText("Indien");
 });
 
+test("the date axis never repeats a label", async ({ page }) => {
+  for (const query of ["?view=trends", "?from=2021-08-20"]) {
+    await page.goto(`./${query}`);
+    const labels = page.locator(".recharts-xAxis-tick-labels text");
+    await expect(labels.first()).toBeVisible();
+    const texts = await labels.allTextContents();
+    expect(texts.length).toBeGreaterThan(1);
+    expect(new Set(texts).size, texts.join(" | ")).toBe(texts.length);
+  }
+});
+
 test("the map leads to the country behind a shape", async ({ page }) => {
   await page.goto("./?view=map");
   await page.locator('[data-shape="076"]').click();
