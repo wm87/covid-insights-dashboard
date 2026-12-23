@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { CHAPTERS } from "./chapters";
+import { createStoryTimeline } from "./storyTimeline";
+
+const timeline = createStoryTimeline([
+  { day: 0, focus: [0, 0], travel: 0, hold: 2 },
+  { day: 10, focus: [90, 0], travel: 4, hold: 1 },
+  { day: 30, focus: [90, 60], travel: 5, hold: 3 },
+]);
+
+describe("createStoryTimeline", () => {
+  it("rests at a stop, travels to the next and ends at the last", () => {
+    expect(timeline.duration).toBe(15);
+    expect(timeline.getFrame(1)).toEqual({ day: 0, stop: 0, focus: [0, 0] });
+    expect(timeline.getFrame(4)).toMatchObject({ day: 5, stop: 0 });
+    expect(timeline.getFrame(4).focus[0]).toBeCloseTo(45);
+    expect(timeline.getFrame(6)).toMatchObject({ day: 10, stop: 1 });
+    expect(timeline.getFrame(99)).toMatchObject({ day: 30, stop: 2 });
+    expect(timeline.getFrame(-1)).toMatchObject({ day: 0, stop: 0 });
+  });
+
+  it("finds the moment of every day, so that scrubbing and playing agree", () => {
+    for (let day = 0; day <= 30; day += 1) {
+      expect(timeline.getFrame(timeline.getSecondsAtDay(day)).day).toBeCloseTo(day);
+    }
+  });
+
+  it("jumps to the beginning of a stop and stays within the story", () => {
+    expect(timeline.getSecondsAtStop(1)).toBe(6);
+    expect(timeline.getSecondsAtStop(-1)).toBe(0);
+    expect(timeline.getSecondsAtStop(9)).toBe(12);
+  });
+});
+
+describe("chapters", () => {
+  it("are in order and take little more than a minute", () => {
+    const dates = CHAPTERS.map(({ date }) => date);
+    expect(dates).toEqual(dates.toSorted());
+    const seconds = CHAPTERS.reduce((sum, { travel, hold }) => sum + travel + hold, 0);
+    expect(seconds).toBeLessThanOrEqual(85);
+  });
+
+  it("name a source for every event that the archive cannot prove", () => {
+    const facts = {
+      confirmed: 1,
+      deaths: 1,
+      countries: 1,
+      worldAverage: 1,
+      getConfirmed: () => 1,
+      getNewCases: () => 1,
+      getAverage: () => 1,
+    };
+    for (const chapter of CHAPTERS) {
+      const mentionsEvent = /Weltgesundheit|geimpft|Menschen\. /.test(chapter.getText(facts));
+      expect(chapter.source !== undefined, chapter.title).toBe(mentionsEvent);
+      if (chapter.source) expect(chapter.source.url).toMatch(/^https:/);
+    }
+  });
+});

@@ -10,6 +10,12 @@
   }
 }
 
+@container content (width < 32rem) {
+  .summary p {
+    font-size: var(--text-md);
+  }
+}
+
 @container content (width >= 44rem) {
   .metric-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -51,6 +57,34 @@
 
   & strong {
     color: var(--color-text-secondary);
+  }
+}
+
+.sparkline {
+  inline-size: 100%;
+  block-size: 1.75rem;
+  margin-block-start: var(--space-1);
+  overflow: visible;
+
+  & path {
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+/* The most important sentence of the page, large enough to be read first. */
+.summary {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-start: var(--space-2);
+
+  & p {
+    max-inline-size: 72ch;
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    text-wrap: pretty;
   }
 }
 
@@ -245,7 +279,8 @@
   & td {
     padding: 0;
     overflow: hidden;
-    text-indent: 100%;
+    /* A little more than the cell, because some digits reach out to the left of their box. */
+    text-indent: calc(100% + 1rem);
     white-space: nowrap;
 
     &[data-missing] {
@@ -408,6 +443,14 @@
     display: grid;
     gap: var(--space-2);
     padding-inline-start: var(--space-4);
+  }
+
+  & :is(h2, h3) {
+    color: var(--color-text);
+  }
+
+  & h3 {
+    margin-block: var(--space-5) var(--space-2);
   }
 }
 

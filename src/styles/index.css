@@ -5,4 +5,5 @@
 @import "./layout.css" layer(layout);
 @import "./components.css" layer(components);
 @import "./features.css" layer(features);
+@import "./story.css" layer(features);
 @import "./utilities.css" layer(utilities);

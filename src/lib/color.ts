@@ -1,15 +1,18 @@
 export type ColorStops = readonly [string, string, ...string[]];
 
-/** Fixed order, checked for colour-blind safety between neighbours. Never cycle through it. */
+/**
+ * Fixed order, checked for colour-blind safety between neighbours. Never cycle through it. The
+ * tokens in `tokens.css` hold a light and a dark value for each.
+ */
 export const SERIES_COLORS = [
-  "#5667e8",
-  "#f47230",
-  "#00b894",
-  "#f2a600",
-  "#ee7fac",
-  "#008a17",
-  "#6a4ce2",
-  "#ec4647",
+  "var(--series-1)",
+  "var(--series-2)",
+  "var(--series-3)",
+  "var(--series-4)",
+  "var(--series-5)",
+  "var(--series-6)",
+  "var(--series-7)",
+  "var(--series-8)",
 ] as const;
 
 function channels(hex: string): [number, number, number] {

@@ -1,1 +1,1 @@
-export const AVERAGE_COLOR = "#27304a";
+export const AVERAGE_COLOR = "var(--color-text)";

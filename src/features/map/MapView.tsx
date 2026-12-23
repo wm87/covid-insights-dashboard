@@ -1,6 +1,7 @@
 import { Pause, Play } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Grouping } from "../../app/dashboardState";
+import { useMediaQuery } from "../../app/useMediaQuery";
 import type { ViewProps } from "../../app/viewProps";
 import { getValueAt, groupByContinent, sumReported } from "../../domain/analytics";
 import { CONTINENT_LABELS, CONTINENTS, type Continent, type Country } from "../../domain/countries";
@@ -14,12 +15,15 @@ import { COUNTRIES_NOT_ON_MAP } from "./mapShapes";
 import { useMapTimeline } from "./useMapTimeline";
 import { WorldMap, type MapLayer } from "./WorldMap";
 
+/** High values stand out against the background: dark on light, light on dark. */
 const AREA_STOPS: ColorStops = ["#e8ebff", "#b9c2fa", "#8795f0", "#5667e8", "#2c3aa3"];
+const AREA_STOPS_DARK: ColorStops = ["#262f5e", "#3c4aa0", "#5f70e6", "#97a3ff", "#dfe3ff"];
 const HEAT_STOPS: ColorStops = ["#fde3cf", "#f9b384", "#f47230", "#c24d12", "#7a2c06"];
-const BUBBLE_COLOR = "#27304a";
+const BUBBLE_COLOR = "var(--color-text)";
 
 const LAYER_NOTES: Record<MapLayer, string> = {
-  areas: "Je dunkler die Fläche, desto höher der Wert (logarithmische Skala).",
+  areas:
+    "Je deutlicher sich eine Fläche vom Hintergrund abhebt, desto höher der Wert (logarithmische Skala).",
   bubbles: "Die Kreisfläche entspricht dem Wert.",
   heat: "Größe und Farbe der Punkte zeigen den Wert (Farbe logarithmisch).",
 };
@@ -34,6 +38,8 @@ export default function MapView({ dataset, state, range, update }: ViewProps) {
   const info = METRIC_INFO[metric];
   const [layer, setLayer] = useState<MapLayer>("areas");
   const [grouping, setGrouping] = useState<Grouping>("country");
+  const isDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const areaStops = isDark ? AREA_STOPS_DARK : AREA_STOPS;
   const timeline = useMapTimeline(range);
   const date = dataset.dates[timeline.index] ?? "";
 
@@ -53,10 +59,10 @@ export default function MapView({ dataset, state, range, update }: ViewProps) {
     const value = getValue(country);
     return value === null || layer !== "areas"
       ? null
-      : interpolateStops(AREA_STOPS, scalePosition(value, maximum, true));
+      : interpolateStops(areaStops, scalePosition(value, maximum, true));
   };
   const total = getValueAt(dataset, metric, timeline.index);
-  const stops = layer === "heat" ? HEAT_STOPS : AREA_STOPS;
+  const stops = layer === "heat" ? HEAT_STOPS : areaStops;
 
   return (
     <section className="panel">

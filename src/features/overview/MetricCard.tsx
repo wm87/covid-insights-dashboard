@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import type { Observation } from "../../domain/types";
 import { formatCompact, formatDate, formatNumber } from "../../lib/format";
 
@@ -9,6 +10,7 @@ interface MetricCardProps {
   readonly value: Observation;
   readonly previous: Observation;
   readonly lastReport: { readonly date: string; readonly value: number } | null;
+  readonly children: ReactNode;
 }
 
 function Change({ value, previous }: { readonly value: number; readonly previous: number }) {
@@ -37,12 +39,13 @@ export function MetricCard({
   value,
   previous,
   lastReport,
+  children,
 }: MetricCardProps) {
   return (
     <article className="panel metric-card">
       <h2>
         {title}
-        <Icon aria-hidden color={color} size={20} />
+        <Icon aria-hidden size={20} style={{ color }} />
       </h2>
       <p className="metric-value" title={formatNumber(value)}>
         {formatCompact(value)}
@@ -54,6 +57,7 @@ export function MetricCard({
             ? `Zuletzt ${formatCompact(lastReport.value)} am ${formatDate(lastReport.date)}`
             : "Im Archiv nie gemeldet")}
       </p>
+      {children}
     </article>
   );
 }

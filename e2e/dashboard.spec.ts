@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "./fixtures";
 
 test("a filtered view can be shared and survives a reload", async ({ page }) => {
-  await page.goto("./");
+  await page.goto("./?view=overview");
   await page.getByRole("combobox", { name: "Land" }).selectOption("Deutschland");
   await page.getByRole("combobox", { name: "Kennzahl" }).selectOption("Todesfälle");
   await page.getByRole("link", { name: "Verlauf" }).click();
@@ -57,7 +57,7 @@ test("no request leaves the page except for the archive", async ({ page }) => {
   page.on("request", (request) => {
     if (request.url().startsWith("http")) origins.add(new URL(request.url()).origin);
   });
-  await page.goto("./");
+  await page.goto("./?view=overview");
   await expect(page.getByRole("heading", { name: "Bestätigte Fälle", exact: true })).toBeVisible();
   expect([...origins].sort()).toEqual(
     [new URL(page.url()).origin, "https://raw.githubusercontent.com"].sort(),

@@ -6,8 +6,12 @@ import { App } from "./App";
 
 const fetchMock = vi.fn<(url: string) => Promise<Response>>();
 
-async function openDashboard(search = "") {
+const setSearch = (search: string) => {
   window.history.replaceState(null, "", `/${search}`);
+};
+
+async function openDashboard(search = "?view=overview") {
+  setSearch(search);
   render(<App />);
   await waitFor(() => {
     expect(screen.getByRole("combobox", { name: "Kennzahl" })).toBeEnabled();
@@ -29,6 +33,10 @@ beforeEach(() => {
 });
 
 describe("loading", () => {
+  beforeEach(() => {
+    setSearch("?view=overview");
+  });
+
   it("explains a failure and recovers on request", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     fetchMock.mockImplementation(() => Promise.resolve(new Response(null, { status: 404 })));
@@ -109,7 +117,7 @@ describe("overview", () => {
     expect(window.location.search).toBe("?country=IN");
     expect(screen.getByRole("combobox", { name: "Land" })).toHaveDisplayValue("Indien");
     await user.click(entry);
-    expect(window.location.search).toBe("");
+    expect(window.location.search).toBe("?view=overview");
   });
 });
 
@@ -131,7 +139,7 @@ describe("filters", () => {
     await openDashboard();
     const from = screen.getByLabelText("Von");
     fireEvent.change(from, { target: { value: "0002-08-01" } });
-    expect(window.location.search).toBe("");
+    expect(window.location.search).toBe("?view=overview");
     fireEvent.blur(from);
     expect(from).toHaveValue("2021-07-26");
     fireEvent.change(from, { target: { value: "2021-08-01" } });
@@ -190,7 +198,7 @@ describe("navigation", () => {
       event.preventDefault();
     });
     fireEvent.click(link, { ctrlKey: true });
-    expect(window.location.search).toBe("");
+    expect(window.location.search).toBe("?view=overview");
   });
 
   it.each([

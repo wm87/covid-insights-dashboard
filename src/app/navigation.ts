@@ -4,6 +4,7 @@ import {
   Grid3x3,
   LayoutDashboard,
   Map as MapIcon,
+  Orbit,
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
@@ -18,6 +19,7 @@ interface NavigationItem {
 }
 
 export const NAVIGATION: readonly NavigationItem[] = [
+  { view: "story", label: "Start", title: "Drei Jahre, die alle betrafen", icon: Orbit },
   { view: "overview", label: "Übersicht", title: "Übersicht", icon: LayoutDashboard },
   { view: "trends", label: "Verlauf", title: "Zeitverlauf", icon: TrendingUp },
   { view: "heatmap", label: "Heatmap", title: "Heatmap", icon: Grid3x3 },

@@ -7,6 +7,7 @@
   --text-md: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.75rem;
+  --text-2xl: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -19,31 +20,50 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
 
-  /* Text colours reach at least 4.5:1 on both surfaces. */
-  --color-text: #1c2333;
-  --color-text-secondary: #465065;
-  --color-text-muted: #5a6478;
-  --color-surface: #ffffff;
-  --color-background: #f5f7fb;
-  --color-hover: #f0f2fb;
-  --color-border: #e3e7ef;
-  --color-control-border: #858fa3;
+  /*
+   * Each colour has a value for light and for dark surroundings. Text reaches at least 4.5:1 and
+   * graphics 3:1 on the surfaces of their scheme.
+   */
+  --color-text: light-dark(#1c2333, #e9ecf8);
+  --color-text-secondary: light-dark(#465065, #b9c1da);
+  --color-text-muted: light-dark(#5a6478, #9aa4c2);
+  --color-surface: light-dark(#ffffff, #12172b);
+  --color-background: light-dark(#f5f7fb, #0b0f1f);
+  --color-hover: light-dark(#f0f2fb, #1b2240);
+  --color-border: light-dark(#e3e7ef, #262e4d);
+  --color-control-border: light-dark(#858fa3, #66719a);
 
-  --color-accent: #4452d1;
-  --color-accent-strong: #3340ad;
-  --color-accent-subtle: #edf0ff;
-  --color-brand: #5667e8;
-  --color-warning: #7a5200;
-  --color-warning-subtle: #fff8e8;
-  --color-warning-border: #ecd9a8;
-  --color-danger: #b3283b;
+  --color-accent: light-dark(#4452d1, #9aa6ff);
+  --color-accent-strong: light-dark(#3340ad, #bcc4ff);
+  --color-accent-subtle: light-dark(#edf0ff, #1f2852);
+  --color-on-accent: light-dark(#ffffff, #0b0f1f);
+  --color-brand: light-dark(#5667e8, #8b98ff);
+  --color-warning: light-dark(#7a5200, #f2cd78);
+  --color-warning-subtle: light-dark(#fff8e8, #251e10);
+  --color-warning-border: light-dark(#ecd9a8, #55461f);
+  --color-danger: light-dark(#b3283b, #ff8b99);
 
-  --color-map-sphere: #f3f7fb;
-  --color-map-line: #d8e0ea;
-  --color-map-empty: #d3d9e3;
+  --color-map-sphere: light-dark(#f3f7fb, #0e1428);
+  --color-map-line: light-dark(#d8e0ea, #232c4c);
+  --color-map-empty: light-dark(#d3d9e3, #3a4261);
+
+  --metric-confirmed: light-dark(#5667e8, #8b98ff);
+  --metric-new-confirmed: light-dark(#257de0, #5aa8f7);
+  --metric-deaths: light-dark(#d64557, #ff7f8e);
+  --metric-recovered: light-dark(#0f8a6a, #3fc79e);
+  --metric-active: light-dark(#b26a00, #e5a33d);
+
+  --series-1: light-dark(#5667e8, #7d8bf5);
+  --series-2: light-dark(#f47230, #e76624);
+  --series-3: light-dark(#00b894, #00a888);
+  --series-4: light-dark(#f2a600, #d28e05);
+  --series-5: light-dark(#ee7fac, #e24d8b);
+  --series-6: light-dark(#008a17, #0aac23);
+  --series-7: light-dark(#6a4ce2, #9887ef);
+  --series-8: light-dark(#ec4647, #eb6263);
 
   --shadow-panel: 0 1px 3px rgb(28 35 51 / 6%);
-  --shadow-overlay: 0 8px 24px rgb(28 35 51 / 16%);
+  --shadow-overlay: 0 8px 24px light-dark(rgb(28 35 51 / 16%), rgb(0 0 0 / 55%));
 
   --sidebar-size: 15.5rem;
   --bottom-bar-size: 4rem;

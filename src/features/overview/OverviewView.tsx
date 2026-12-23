@@ -1,4 +1,4 @@
-import { Activity, HeartPulse, Skull, TrendingUp } from "lucide-react";
+import { Activity, HeartPulse, Ribbon, TrendingUp } from "lucide-react";
 import { lazy, Suspense, useMemo } from "react";
 import type { ViewProps } from "../../app/viewProps";
 import { ViewLink } from "../../app/ViewLink";
@@ -18,6 +18,8 @@ import { CountryRanking } from "../../ui/CountryRanking";
 import { PanelHeader } from "../../ui/PanelHeader";
 import { LoadingCard } from "../../ui/StatusCard";
 import { MetricCard } from "./MetricCard";
+import { Sparkline } from "./Sparkline";
+import { summarize } from "./summary";
 import { AVERAGE_COLOR } from "./trendColors";
 
 const TrendChart = lazy(() => import("./TrendChart"));
@@ -25,7 +27,7 @@ const TrendChart = lazy(() => import("./TrendChart"));
 const CARDS = [
   { metric: "confirmed", title: "Bestätigte Fälle", icon: Activity },
   { metric: "newConfirmed", title: "Neue Fälle", icon: TrendingUp },
-  { metric: "deaths", title: "Todesfälle", icon: Skull },
+  { metric: "deaths", title: "Todesfälle", icon: Ribbon },
   { metric: "recovered", title: "Genesene", icon: HeartPulse },
 ] as const;
 
@@ -42,6 +44,17 @@ export function OverviewView({ dataset, state, range, country, update }: ViewPro
     () => getTrend(dataset, metric, range, archiveName),
     [dataset, metric, range, archiveName],
   );
+  const summary = useMemo(
+    () => summarize(dataset, range, archiveName),
+    [dataset, range, archiveName],
+  );
+  const sparklines = useMemo(
+    () =>
+      new Map(
+        CARDS.map((card) => [card.metric, getTrend(dataset, card.metric, range, archiveName)]),
+      ),
+    [dataset, range, archiveName],
+  );
   const ranking = useMemo(
     () => rankCountries(dataset, metric, range.toIndex),
     [dataset, metric, range.toIndex],
@@ -55,6 +68,11 @@ export function OverviewView({ dataset, state, range, country, update }: ViewPro
 
   return (
     <>
+      <section className="summary">
+        <h2>{country ? country.label : "Die Welt"} auf einen Blick</h2>
+        <p>{summary.join(" ")}</p>
+      </section>
+
       <div className="metric-grid">
         {CARDS.map((card) => (
           <MetricCard
@@ -65,7 +83,12 @@ export function OverviewView({ dataset, state, range, country, update }: ViewPro
             previous={getValueAt(dataset, card.metric, range.toIndex - 1, archiveName)}
             title={card.title}
             value={getValueAt(dataset, card.metric, range.toIndex, archiveName)}
-          />
+          >
+            <Sparkline
+              color={METRIC_INFO[card.metric].color}
+              points={sparklines.get(card.metric) ?? []}
+            />
+          </MetricCard>
         ))}
       </div>
 

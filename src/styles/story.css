@@ -1,0 +1,400 @@
+.stage {
+  position: relative;
+  display: grid;
+  min-block-size: 100dvh;
+  overflow: clip;
+  background:
+    radial-gradient(60rem 40rem at 78% 18%, rgb(86 103 232 / 20%), transparent 70%),
+    radial-gradient(50rem 36rem at 20% 95%, rgb(168 62 146 / 12%), transparent 70%), #070b1a;
+  container: stage / inline-size;
+}
+
+.story {
+  --progress: 0;
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+
+  /* Lets the globe sink into the night behind the text and the curve, so both stay readable. */
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    content: "";
+    background:
+      linear-gradient(90deg, #070b1a 16rem, rgb(7 11 26 / 80%) 30rem, transparent 42rem),
+      linear-gradient(0deg, #070b1a 9rem, transparent 17rem);
+  }
+
+  & > :not(.story-globe) {
+    z-index: 2;
+  }
+}
+
+/* Lies behind the text, large enough to be cut off by the edge like a planet from orbit. */
+.story-globe {
+  position: absolute;
+  inset-block-start: 46%;
+  inset-inline-end: -9%;
+  inline-size: min(116dvh, 76%);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  translate: 0 -50%;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.story-header {
+  & h1 {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-text-muted);
+  }
+}
+
+.story-chapter {
+  align-self: center;
+  max-inline-size: 27rem;
+  pointer-events: none;
+
+  & a {
+    pointer-events: auto;
+  }
+}
+
+.story-date {
+  margin-block-end: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ffcf8a;
+}
+
+.story-text {
+  display: grid;
+  gap: var(--space-3);
+  /* Keeps the place while the length of the text changes. */
+  min-block-size: 15rem;
+  align-content: start;
+
+  & h2 {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  & p {
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    text-shadow: 0 1px 12px #070b1a;
+    text-wrap: pretty;
+  }
+
+  & .story-source {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: story-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes story-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+.story-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+
+  & dt {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  & dd {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* Wide enough for the final value, so that nothing moves while the numbers grow. */
+  & > div {
+    min-inline-size: 6rem;
+
+    &:first-child {
+      min-inline-size: 11rem;
+    }
+
+    &:nth-child(2) {
+      min-inline-size: 8.5rem;
+    }
+  }
+}
+
+.story-player {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.story-scrubber {
+  position: relative;
+  block-size: 5.25rem;
+  padding-block-end: 1.25rem;
+
+  & svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  & input {
+    position: absolute;
+    /* Half a thumb wider on each side, so that the line meets the curve at both ends. */
+    inset: 0 -0.75rem 1.25rem;
+    inline-size: calc(100% + 1.5rem);
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    outline-offset: 4px;
+
+    &::-webkit-slider-runnable-track {
+      block-size: 4rem;
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      inline-size: 1.5rem;
+      block-size: 4rem;
+      background: linear-gradient(#ffffff, #ffffff) center / 2px 100% no-repeat;
+    }
+
+    &::-moz-range-track {
+      block-size: 4rem;
+      background: transparent;
+    }
+
+    &::-moz-range-thumb {
+      inline-size: 1.5rem;
+      block-size: 4rem;
+      background: linear-gradient(#ffffff, #ffffff) center / 2px 100% no-repeat;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+}
+
+.story-wave {
+  fill: rgb(150 165 255 / 24%);
+}
+
+.story-wave-played {
+  fill: #f0866a;
+  clip-path: inset(0 calc(100% - var(--progress) * 100%) 0 0);
+}
+
+.story-mark {
+  position: absolute;
+  inset-block: auto 1.25rem;
+  inline-size: 2px;
+  block-size: 0.625rem;
+  background: var(--color-text);
+  translate: -50% 0;
+}
+
+.story-year {
+  position: absolute;
+  inset-block-end: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.story-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.story-play {
+  display: grid;
+  place-items: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  padding: 0;
+  color: #0b0f1f;
+  background: #ffffff;
+  border: 0;
+  border-radius: 50%;
+
+  &:hover {
+    background: #dfe3ff;
+  }
+}
+
+.story-position {
+  margin-inline: var(--space-2) auto;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.story-explore {
+  min-block-size: 3rem;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-on-accent);
+  }
+}
+
+/* On phones the globe moves above the text and the whole story fits on one screen. */
+@container stage (width < 48rem) {
+  .story {
+    grid-template-rows: auto minmax(11rem, 1fr) auto auto;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--stage-inset, 0px));
+  }
+
+  .story-globe {
+    inset-block-start: 0;
+    inset-inline: 50% auto;
+    inline-size: min(118%, 56dvh);
+    translate: -50% 0;
+  }
+
+  .story::before {
+    background: linear-gradient(transparent 26dvh, rgb(7 11 26 / 80%) 40dvh, #070b1a 47dvh);
+  }
+
+  .story-chapter {
+    align-self: end;
+    /* What the text and the controls leave over belongs to the globe. */
+    padding-block-start: clamp(5rem, 100dvh - 37.5rem, 44dvh);
+  }
+
+  .story-date {
+    margin-block-end: var(--space-1);
+    font-size: var(--text-sm);
+  }
+
+  .story-text {
+    gap: var(--space-2);
+    min-block-size: 11.5rem;
+
+    & p {
+      font-size: var(--text-md);
+      line-height: 1.45;
+    }
+  }
+
+  .story-figures {
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    justify-content: space-between;
+
+    & dt {
+      font-size: var(--text-xs);
+    }
+
+    & dd {
+      font-size: var(--text-lg);
+    }
+
+    & > div {
+      min-inline-size: 0;
+
+      &:first-child,
+      &:nth-child(2) {
+        min-inline-size: 0;
+      }
+    }
+  }
+
+  .story-player {
+    gap: var(--space-2);
+  }
+
+  .story-scrubber {
+    block-size: 4rem;
+
+    & input::-webkit-slider-runnable-track,
+    & input::-webkit-slider-thumb {
+      block-size: 2.75rem;
+    }
+  }
+
+  .story-position {
+    margin-inline: 0 auto;
+    font-size: var(--text-xs);
+  }
+
+  .story-explore {
+    padding-inline: var(--space-3);
+  }
+}
+
+/* A tablet has room for a larger globe before the text begins. */
+@container stage (36rem <= width < 48rem) {
+  .story-globe {
+    inline-size: min(110%, 66dvh);
+  }
+
+  .story::before {
+    background: linear-gradient(transparent 40dvh, rgb(7 11 26 / 80%) 54dvh, #070b1a 62dvh);
+  }
+
+  .story-text {
+    min-block-size: 10rem;
+  }
+}
+
+/* The marks on the curve already show which chapter is on. */
+@container stage (width < 28rem) {
+  .story-controls {
+    flex-wrap: nowrap;
+  }
+
+  .story-position {
+    display: none;
+  }
+
+  .story-explore {
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+}
+
+@container stage (width < 21rem) {
+  .story-controls {
+    gap: var(--space-1);
+  }
+
+  .story-explore svg {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  .stage {
+    --stage-inset: calc(var(--bottom-bar-size) + env(safe-area-inset-bottom));
+  }
+}

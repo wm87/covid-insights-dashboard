@@ -28,11 +28,11 @@ export function Sidebar({ state, update }: SidebarProps) {
     <header className="sidebar" data-collapsed={isCollapsed}>
       <div className="sidebar-header">
         <ViewLink
-          aria-label="COVID Insights, zur Übersicht"
+          aria-label="COVID Insights, zum Start"
           className="brand"
           state={state}
           update={update}
-          view="overview"
+          view="story"
         >
           <span className="brand-mark">
             <Activity aria-hidden size={20} strokeWidth={2.5} />

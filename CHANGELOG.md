@@ -17,10 +17,15 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Zeitachsen wiederholten bei kurzen Zeiträumen denselben Monat.
 - „Daten neu laden“ war während des Ladens nicht mit der Tastatur erreichbar.
 - Auf Tablets nahm die Navigation zu viel Platz ein, auf kleinen Handys ragten Beschriftungen heraus.
+- In dunklen Zellen der Heatmap blitzten Reste der verborgenen Zahlen auf.
 - Auf mittelgroßen Bildschirmen nutzten Zeitverlauf und Ländervergleich nur die halbe Breite.
 
 ### Hinzugefügt
 
+- Zeitreise als Einstieg: Ein Globus erzählt die Pandemie in sieben Kapiteln, mit Belegen für jedes
+  Ereignis. Links mit Filtern öffnen weiterhin die Übersicht.
+- Zusammenfassung in ganzen Sätzen und kleine Verlaufslinien in der Übersicht.
+- Dunkler Modus nach Einstellung des Geräts und sanfte Übergänge zwischen den Ansichten.
 - Ansicht und Filter stehen in der Adresse: Links lassen sich teilen, die Zurück-Taste funktioniert.
 - Deutsche Ländernamen, Werte als Tabelle unter jedem Diagramm, Tooltips in Karte und Heatmap.
 - Bedienung per Tastatur und Screenreader nach WCAG 2.2 AA, automatisch geprüft.
@@ -30,6 +35,7 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ### Geändert
 
+- Die Archivdateien werden schon mit der Seite angefordert statt erst nach dem Start der Anwendung.
 - Alle Abhängigkeiten auf dem neuesten Stand, darunter TypeScript 7 und Lucide 1.
 - `App.tsx` ist in Fachlogik, App-Schicht, Ansichten und Bausteine aufgeteilt.
 - Kontinente folgen UN M49. Zypern und Georgien zählen dadurch zu Asien.
