@@ -217,7 +217,8 @@
 
     & ul {
       /* Longer labels take more room, so that all of them fit on very small phones. */
-      grid-template-columns: repeat(6, auto);
+      grid-auto-columns: auto;
+      grid-auto-flow: column;
     }
 
     & a {

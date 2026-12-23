@@ -1,4 +1,5 @@
 import type { ViewProps } from "../../app/viewProps";
+import { CHAPTERS } from "../story/chapters";
 import { formatDate, formatNumber } from "../../lib/format";
 import { PanelHeader } from "../../ui/PanelHeader";
 
@@ -31,6 +32,18 @@ export function SourcesView({ dataset }: ViewProps) {
           {" · "}
           <a href="https://creativecommons.org/licenses/by/4.0/deed.de">Datenlizenz CC BY 4.0</a>
         </p>
+        <h3>Ereignisse der Zeitreise</h3>
+        <ul>
+          {CHAPTERS.flatMap(({ date, title, source }) =>
+            source
+              ? [
+                  <li key={date}>
+                    {title}, {formatDate(date)}: <a href={source.url}>{source.label}</a>
+                  </li>,
+                ]
+              : [],
+          )}
+        </ul>
       </section>
 
       <section className="panel prose">

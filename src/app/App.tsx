@@ -16,7 +16,9 @@ import { useArchive } from "./useArchive";
 import { useDashboardState } from "./useDashboardState";
 import type { ViewProps } from "./viewProps";
 
-const VIEW_COMPONENTS: Record<View, ComponentType<ViewProps>> = {
+const StoryView = lazy(() => import("../features/story/StoryView"));
+
+const VIEW_COMPONENTS: Record<Exclude<View, "story">, ComponentType<ViewProps>> = {
   overview: OverviewView,
   trends: TrendsView,
   heatmap: lazy(() => import("../features/heatmap/HeatmapView")),
@@ -37,7 +39,6 @@ export function App() {
     [dataset, state.from, state.to],
   );
   const country = state.country === null ? null : (findCountryByCode(state.country) ?? null);
-  const CurrentView = VIEW_COMPONENTS[state.view];
 
   useEffect(() => {
     document.title = `${title} · COVID Insights`;
@@ -47,105 +48,134 @@ export function App() {
     headingRef.current?.focus({ preventScroll: true });
   }, [state.view, title]);
 
+  const heading = (
+    <h1 id="content" ref={headingRef} tabIndex={-1}>
+      {title}
+    </h1>
+  );
+  const status = (
+    <>
+      {error !== null && (
+        <ErrorCard
+          actionLabel="Erneut versuchen"
+          onAction={reload}
+          title="Die Daten konnten nicht geladen werden"
+        >
+          {error}{" "}
+          {dataset
+            ? "Die zuletzt geladenen Werte bleiben sichtbar."
+            : "Prüfe deine Internetverbindung und versuche es erneut."}
+        </ErrorCard>
+      )}
+      {!dataset && isLoading && (
+        <LoadingCard
+          hint="Sie kommen direkt aus dem Archiv der Johns Hopkins University."
+          label="Historische Daten werden geladen"
+        />
+      )}
+    </>
+  );
+  const crashNotice = (
+    <ErrorCard
+      actionLabel="Seite neu laden"
+      onAction={() => {
+        window.location.reload();
+      }}
+      title="Diese Ansicht konnte nicht angezeigt werden"
+    >
+      Lade die Seite neu. Deine Filter bleiben dabei erhalten.
+    </ErrorCard>
+  );
+
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-view={state.view}>
       <a className="skip-link" href="#content">
         Zum Inhalt springen
       </a>
       <Sidebar state={state} update={update} />
 
-      <div className="page">
-        <main>
-          <header className="page-header">
-            <h1 id="content" ref={headingRef} tabIndex={-1}>
-              {title}
-            </h1>
-            <button
-              // A disabled button would drop the keyboard focus as soon as somebody uses it.
-              aria-disabled={isLoading}
-              aria-label="Daten neu laden"
-              className="icon-button"
-              onClick={() => {
-                if (!isLoading) reload();
-              }}
-              type="button"
-            >
-              <RefreshCw aria-hidden className={isLoading ? "spinning" : undefined} size={18} />
-            </button>
-          </header>
-
-          <p className="notice">
-            <Info aria-hidden size={18} />
-            <span>
-              <strong>Historische Daten, kein Live-Monitoring.</strong> Das Archiv der Johns Hopkins
-              University endet am 9. März 2023.
-            </span>
-          </p>
-
-          <FilterBar
-            country={country}
-            dataset={dataset}
-            range={range}
-            state={state}
-            update={update}
-          />
-
-          {error !== null && (
-            <ErrorCard
-              actionLabel="Erneut versuchen"
-              onAction={reload}
-              title="Die Daten konnten nicht geladen werden"
-            >
-              {error}{" "}
-              {dataset
-                ? "Die zuletzt geladenen Werte bleiben sichtbar."
-                : "Prüfe deine Internetverbindung und versuche es erneut."}
-            </ErrorCard>
-          )}
-          {!dataset && isLoading && (
-            <LoadingCard
-              hint="Sie kommen direkt aus dem Archiv der Johns Hopkins University."
-              label="Historische Daten werden geladen"
-            />
-          )}
-          {dataset && range && (
-            <ErrorBoundary
-              fallback={
-                <ErrorCard
-                  actionLabel="Seite neu laden"
-                  onAction={() => {
-                    window.location.reload();
-                  }}
-                  title="Diese Ansicht konnte nicht angezeigt werden"
-                >
-                  Lade die Seite neu. Deine Filter bleiben dabei erhalten.
-                </ErrorCard>
-              }
-              key={state.view}
-            >
-              <Suspense fallback={<LoadingCard label="Ansicht wird geladen" />}>
-                <CurrentView
-                  country={country}
-                  dataset={dataset}
-                  range={range}
-                  state={state}
-                  update={update}
-                />
-              </Suspense>
-            </ErrorBoundary>
-          )}
+      {state.view === "story" ? (
+        <main className="stage">
+          <ErrorBoundary fallback={crashNotice} key="story">
+            <Suspense fallback={<div className="story-header">{heading}</div>}>
+              <StoryView
+                dataset={dataset}
+                heading={heading}
+                state={state}
+                status={status}
+                update={update}
+              />
+            </Suspense>
+          </ErrorBoundary>
         </main>
+      ) : (
+        <div className="page">
+          <main>
+            <header className="page-header">
+              {heading}
+              <button
+                // A disabled button would drop the keyboard focus as soon as somebody uses it.
+                aria-disabled={isLoading}
+                aria-label="Daten neu laden"
+                className="icon-button"
+                onClick={() => {
+                  if (!isLoading) reload();
+                }}
+                type="button"
+              >
+                <RefreshCw aria-hidden className={isLoading ? "spinning" : undefined} size={18} />
+              </button>
+            </header>
 
-        <footer className="page-footer">
-          <span>
-            Quelle:{" "}
-            <a href="https://github.com/CSSEGISandData/COVID-19">
-              Johns Hopkins CSSE COVID-19 Data Repository
-            </a>
-          </span>
-          <span>Nicht für medizinische Entscheidungen geeignet</span>
-        </footer>
-      </div>
+            <p className="notice">
+              <Info aria-hidden size={18} />
+              <span>
+                <strong>Historische Daten, kein Live-Monitoring.</strong> Das Archiv der Johns
+                Hopkins University endet am 9. März 2023.
+              </span>
+            </p>
+
+            <FilterBar
+              country={country}
+              dataset={dataset}
+              range={range}
+              state={state}
+              update={update}
+            />
+
+            {status}
+            {dataset && range && (
+              <ErrorBoundary fallback={crashNotice} key={state.view}>
+                <Suspense fallback={<LoadingCard label="Ansicht wird geladen" />}>
+                  <DashboardView
+                    country={country}
+                    dataset={dataset}
+                    range={range}
+                    state={state}
+                    update={update}
+                    view={state.view}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            )}
+          </main>
+
+          <footer className="page-footer">
+            <span>
+              Quelle:{" "}
+              <a href="https://github.com/CSSEGISandData/COVID-19">
+                Johns Hopkins CSSE COVID-19 Data Repository
+              </a>
+            </span>
+            <span>Nicht für medizinische Entscheidungen geeignet</span>
+          </footer>
+        </div>
+      )}
     </div>
   );
+}
+
+function DashboardView({ view, ...props }: ViewProps & { readonly view: Exclude<View, "story"> }) {
+  const CurrentView = VIEW_COMPONENTS[view];
+  return <CurrentView {...props} />;
 }

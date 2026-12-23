@@ -6,7 +6,7 @@ Abhängigkeiten zeigen nur nach unten.
 
 ```mermaid
 flowchart TD
-  app["app: Zustand, Navigation, Filter"] --> features["features: sechs Ansichten"]
+  app["app: Zustand, Navigation, Filter"] --> features["features: Zeitreise und Ansichten"]
   features --> ui["ui: Bausteine ohne Fachwissen"]
   features --> domain["domain: Archiv, Länder, Auswertung"]
   ui --> lib["lib: Formate, Farben, Download"]
@@ -14,6 +14,7 @@ flowchart TD
 ```
 
 Ausnahme: Die Ansichten verwenden aus `app` die Typen des Zustands und den Link zwischen Ansichten.
+Die Quellen lesen außerdem die Kapitel der Zeitreise, damit jeder Beleg nur an einer Stelle steht.
 
 ## Weg der Daten
 
@@ -41,6 +42,33 @@ aktiven Fällen zu niedrig. Die Oberfläche weist darauf hin.
 Ansicht und Filter stehen nur in der Adresse. Dadurch funktionieren Teilen, Neuladen und die
 Zurück-Taste ohne weiteren Code. Ein Wechsel der Ansicht erzeugt einen Eintrag im Verlauf, eine
 Filteränderung nicht. Unbekannte Werte fallen auf den Standard zurück.
+
+Ohne Angaben beginnt die Zeitreise. Eine Adresse mit Filtern, aber ohne `view`, öffnet die Übersicht.
+So führen Links aus der Zeit vor der Zeitreise weiterhin zum selben Ziel.
+
+### Die Zeitreise rechnet, statt zu behaupten
+
+Die Texte in `chapters.ts` enthalten keine Fallzahlen. Sie kommen beim Abspielen aus dem Archiv. Was das
+Archiv nicht belegen kann, etwa die erste Impfung, nennt eine Quelle, und ein Test verlangt sie.
+
+`storyTimeline.ts` übersetzt Sekunden in Tag, Blickrichtung und Kapitel, als reine Funktion. Abspielen,
+Springen und Ziehen verwenden dieselbe Zeitachse und können sich deshalb nicht widersprechen.
+
+### Der Globus rechnet mit fertigen Punkten
+
+Eine Kartenprojektion braucht für jeden Punkt mehrere Winkelfunktionen. Auf einem vierfach gebremsten
+Prozessor schaffte der Globus damit 8 Bilder pro Sekunde. Jetzt liegen alle Umrisse als Punkte auf der
+Einheitskugel bereit, und eine Drehung kostet nur Multiplikationen: 56 Bilder pro Sekunde auf demselben
+Gerät. Ein Test vergleicht die Lage aller Länder mit D3.
+
+Ohne Canvas bleibt die Zeitreise als Text mit Zahlen und Kurve vollständig. Bei reduzierter Bewegung
+startet sie nicht von selbst.
+
+### Hell und dunkel aus einer Quelle
+
+Jede Farbe steht einmal als `light-dark()` in `tokens.css`. Die Linienfarben haben für den dunklen
+Hintergrund eigene, auf Farbfehlsichtigkeit geprüfte Töne. Die Zeitreise ist immer dunkel, weil die
+Lichter auf hellem Grund nicht zu sehen wären.
 
 ### Eine Ländertabelle statt Namensabgleich
 

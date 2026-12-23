@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
+import { ARCHIVE_FILES } from "./src/domain/archiveFiles.ts";
 
 /**
  * Only for the production build, because the dev server injects inline scripts. Hosts should also
@@ -31,10 +32,34 @@ function contentSecurityPolicy(): Plugin {
   };
 }
 
+const LATIN_FONTS = /(dm-sans|manrope)-latin-wght-normal.*\.woff2$/;
+
+/** Fetches data and fonts alongside the scripts instead of after them. */
+function preloadEssentials(): Plugin {
+  const toPreload = (href: string, as: string): HtmlTagDescriptor => ({
+    tag: "link",
+    attrs: { rel: "preload", as, href, crossorigin: true, referrerpolicy: "no-referrer" },
+    injectTo: "head",
+  });
+  return {
+    name: "preload-essentials",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler: (_, { bundle = {} }) => [
+        ...Object.values(ARCHIVE_FILES).map((url) => toPreload(url, "fetch")),
+        ...Object.keys(bundle)
+          .filter((file) => LATIN_FONTS.test(file))
+          .map((file) => toPreload(`./${file}`, "font")),
+      ],
+    },
+  };
+}
+
 export default defineConfig({
   // Relative URLs, so that the build works on any path, such as a GitHub Pages project site.
   base: "./",
-  plugins: [react(), contentSecurityPolicy()],
+  plugins: [react(), contentSecurityPolicy(), preloadEssentials()],
   // Inlined fonts would be `data:` URLs, which the policy rejects.
   build: { assetsInlineLimit: 0 },
 });

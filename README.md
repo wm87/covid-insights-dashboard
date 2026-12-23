@@ -4,7 +4,7 @@
 
 # COVID Insights
 
-**Drei Jahre Pandemie erkunden: Fälle, Verläufe und Weltkarte für 201 Länder und Einheiten**
+**Drei Jahre Pandemie in gut einer Minute verstehen, dann selbst erkunden: 201 Länder und Einheiten**
 
 [![Live-Demo](https://img.shields.io/website?url=https%3A%2F%2Fwm87.github.io%2Fcovid-insights-dashboard%2F&label=Live-Demo&up_message=online&down_message=offline&style=flat-square)](https://wm87.github.io/covid-insights-dashboard/)
 [![CI](https://img.shields.io/github/actions/workflow/status/wm87/covid-insights-dashboard/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/wm87/covid-insights-dashboard/actions/workflows/ci.yml)
@@ -17,7 +17,7 @@
 [Schnellstart](#schnellstart) · [Funktionen](#funktionen) · [Architektur](docs/architecture.md) · [Mitarbeiten](CONTRIBUTING.md) · [Änderungen](CHANGELOG.md)
 
 <a href="https://wm87.github.io/covid-insights-dashboard/">
-  <img src="docs/screenshots/overview-desktop.png" width="900" alt="Übersicht mit Kennzahlen, Verlauf und Länderrangliste. Ein Klick öffnet die Live-Demo." />
+  <img src="docs/screenshots/story-desktop.png" width="900" alt="Zeitreise: ein leuchtender Globus am Höhepunkt der Pandemie im Januar 2022, darunter die Kurve der weltweiten Fälle. Ein Klick öffnet die Live-Demo." />
 </a>
 
 </div>
@@ -31,6 +31,7 @@ Jede Ansicht hat eine eigene Adresse. Diese Links öffnen die Live-Demo mit fert
 
 | Frage                                    | Ansicht                                                                                                                                                        |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Was ist in den drei Jahren passiert?     | [Zeitreise](https://wm87.github.io/covid-insights-dashboard/)                                                                                                  |
 | Wie verlief die Pandemie in Deutschland? | [Übersicht Deutschland](https://wm87.github.io/covid-insights-dashboard/?metric=newConfirmed&country=DE)                                                       |
 | Wen traf die Omikron-Welle wann?         | [Vier Länder im Vergleich](https://wm87.github.io/covid-insights-dashboard/?view=trends&metric=newConfirmed&from=2021-12-01&to=2022-05-31&compare=DE,FR,IT,GB) |
 | Wo gab es die meisten Todesfälle?        | [Weltkarte](https://wm87.github.io/covid-insights-dashboard/?view=map&metric=deaths)                                                                           |
@@ -39,35 +40,47 @@ Jede Ansicht hat eine eigene Adresse. Diese Links öffnen die Live-Demo mit fert
 
 ## Funktionen
 
-- **Sechs Ansichten:** Übersicht, Verlauf, Heatmap, Karte, Länder und Quellen, alle mit denselben
-  Filtern für Land, Kennzahl und Zeitraum.
+- **Zeitreise zum Einstieg:** Ein Globus erzählt die Pandemie in sieben Kapiteln. Anhalten, durch die
+  Wellen ziehen und die Erde von Hand drehen geht jederzeit. Alle Zahlen stammen aus dem Archiv, jedes
+  Ereignis nennt seine Quelle.
+- **In einfachen Worten:** Die Übersicht fasst jedes Land in wenigen Sätzen zusammen.
+- **Sechs Ansichten zum Vertiefen:** Übersicht, Verlauf, Heatmap, Karte, Länder und Quellen, alle mit
+  denselben Filtern für Land, Kennzahl und Zeitraum.
+- **Hell und dunkel:** Die Anwendung folgt der Einstellung deines Geräts.
 - **Teilbar:** Die Auswahl steht in der Adresse. Links, Lesezeichen und die Zurück-Taste
   funktionieren wie erwartet.
 - **Ehrlich bei Lücken:** Nicht gemeldete Werte heißen „k. A.“ und werden nie als null gerechnet.
 - **Für alle bedienbar:** Tastatur, Screenreader und Handy. Jedes Diagramm gibt es auch als Tabelle,
-  die Linienfarben sind auf Farbfehlsichtigkeit geprüft.
+  die Linienfarben sind auf Farbfehlsichtigkeit geprüft. Wer
+  im Gerät weniger Bewegung eingestellt hat, sieht ruhige Bilder.
 - **Zum Weiterrechnen:** CSV-Export für ein Land oder die ganze Welt.
 - **Datensparsam:** Kein Konto, keine Cookies, kein Tracking. Außer der Seite selbst werden nur die
   Quelldaten von GitHub geladen.
 
 <table>
   <tr>
+    <td width="50%"><img src="docs/screenshots/overview-desktop.png" alt="Übersicht für Deutschland mit Zusammenfassung, Kennzahlen, Verlauf und Rangliste" /></td>
+    <td width="50%"><img src="docs/screenshots/world-map-desktop.png" alt="Weltkarte mit bestätigten Fällen je Land im dunklen Modus" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Übersicht</strong>: das Wichtigste in ganzen Sätzen</td>
+    <td align="center"><strong>Karte</strong>: mit Zeitleiste zum Abspielen, hier dunkel</td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/trends-desktop.png" alt="Neue Fälle pro Tag für fünf Länder im 7-Tage-Mittel" /></td>
-    <td width="50%"><img src="docs/screenshots/world-map-desktop.png" alt="Weltkarte mit bestätigten Fällen je Land" /></td>
+    <td width="50%"><img src="docs/screenshots/heatmap-desktop.png" alt="Heatmap der neuen Fälle je Land und Woche" /></td>
   </tr>
   <tr>
     <td align="center"><strong>Verlauf</strong>: bis zu acht Länder oder alle Kontinente</td>
-    <td align="center"><strong>Karte</strong>: mit Zeitleiste zum Abspielen</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/heatmap-desktop.png" alt="Heatmap der neuen Fälle je Land und Woche" /></td>
-    <td width="50%" align="center"><img src="docs/screenshots/overview-mobile.png" width="240" alt="Übersicht für Deutschland auf dem Handy" /></td>
-  </tr>
-  <tr>
     <td align="center"><strong>Heatmap</strong>: 20 Länder, Woche für Woche</td>
-    <td align="center"><strong>Handy</strong>: Navigation in Daumennähe</td>
   </tr>
 </table>
+
+<div align="center">
+  <img src="docs/screenshots/story-mobile.png" width="260" alt="Die Zeitreise auf dem Handy" />
+  <br />
+  <strong>Handy</strong>: alles auf einem Bildschirm, Navigation in Daumennähe
+</div>
 
 ## Schnellstart
 
@@ -95,7 +108,7 @@ npm run dev
 | Bereich             | Eingesetzt                                                          |
 | ------------------- | ------------------------------------------------------------------- |
 | Oberfläche          | React 19, TypeScript 7, CSS mit Cascade Layers und Design-Tokens    |
-| Diagramme und Karte | Recharts 3, D3 Geo, TopoJSON                                        |
+| Diagramme und Karte | Recharts 3, D3 Geo, TopoJSON, Globus auf Canvas ohne 3D-Bibliothek  |
 | Daten               | Papa Parse, eigene Ländertabelle mit ISO-Codes                      |
 | Build               | Vite 8                                                              |
 | Qualität            | ESLint 10 mit Typinformationen, Prettier, Vitest 5, Playwright, axe |
@@ -106,14 +119,14 @@ Die Anwendung läuft vollständig im Browser. Sie lädt drei CSV-Dateien, prüft
 flowchart LR
   archive["Johns-Hopkins-Archiv<br/>3 CSV-Dateien"] --> check["Prüfen und<br/>Lücken kennzeichnen"]
   check --> analytics["Auswerten"]
-  url["Adresse<br/>Ansicht und Filter"] --> views["Sechs Ansichten"]
+  url["Adresse<br/>Ansicht und Filter"] --> views["Zeitreise und<br/>sechs Ansichten"]
   analytics --> views
 ```
 
 ```text
 src/
 ├── app/        Zustand in der URL, Navigation, Filter
-├── features/   Die sechs Ansichten
+├── features/   Zeitreise und Ansichten
 ├── domain/     Archiv laden und prüfen, Länder, Auswertung. Ohne React
 ├── ui/         Wiederverwendbare Bausteine und Diagrammteile
 ├── lib/        Formate, Farben, Download
@@ -127,7 +140,7 @@ Die Entscheidungen dahinter erklärt [docs/architecture.md](docs/architecture.md
 ## Qualität und Veröffentlichung
 
 Jede Änderung durchläuft in der CI Format, Lint, Typprüfung, Tests unter drei Node-Versionen,
-Browser-Tests auf Desktop und Handy, eine WCAG-Prüfung aller Ansichten, CodeQL und eine Prüfung neuer
+Browser-Tests auf Desktop und Handy, eine WCAG-Prüfung aller Ansichten in Hell und Dunkel, CodeQL und eine Prüfung neuer
 Abhängigkeiten. Nach einem Push auf `main` geht der getestete Build automatisch als
 [Live-Demo](https://wm87.github.io/covid-insights-dashboard/) online. Sicherheitslücken meldest du bitte wie in [SECURITY.md](SECURITY.md)
 beschrieben.

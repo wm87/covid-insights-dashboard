@@ -1,5 +1,5 @@
 import { VIEWS } from "../src/app/dashboardState";
-import { expect, test } from "./fixtures";
+import { expect, openView, test } from "./fixtures";
 
 /** Around every breakpoint, plus the narrowest width that WCAG 1.4.10 asks for. */
 const WIDTHS = [320, 767, 768, 1004, 1023, 1024, 1440];
@@ -31,9 +31,7 @@ const MIN_TARGET_SIZE = 24;
 for (const view of VIEWS) {
   test(`${view} is easy to tap and keeps labels in place`, async ({ page }, { project }) => {
     test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
-    await page.goto(`./?view=${view}&metric=newConfirmed`);
-    await expect(page.locator(".panel").first()).toBeVisible();
-    await expect(page.getByRole("progressbar")).toHaveCount(0);
+    await openView(page, view, "&metric=newConfirmed");
 
     for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -70,7 +68,7 @@ for (const view of VIEWS) {
 
 test("the metric cards always form complete rows", async ({ page }, { project }) => {
   test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
-  await page.goto("./");
+  await page.goto("./?view=overview");
   const cards = page.locator(".metric-card");
   await expect(cards).toHaveCount(4);
 

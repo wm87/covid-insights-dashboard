@@ -28,9 +28,18 @@ describe("dashboard state in the URL", () => {
     expect(parseDashboardState(serializeDashboardState(state))).toEqual(state);
   });
 
+  it("starts with the story, but opens the overview for a selection without a view", () => {
+    expect(parseDashboardState("").view).toBe("story");
+    expect(parseDashboardState("?country=DE").view).toBe("overview");
+    expect(serializeDashboardState({ ...DEFAULT_STATE, view: "overview" })).toBe("?view=overview");
+    const selection = { ...DEFAULT_STATE, country: "DE" };
+    expect(serializeDashboardState({ ...selection, view: "overview" })).toBe("?country=DE");
+    expect(serializeDashboardState(selection)).toBe("?view=story&country=DE");
+  });
+
   it("falls back to defaults for unknown or broken values", () => {
     const search = "?view=admin&metric=x&country=ZZ&from=yesterday&to=2021-99-99&group=planet";
-    expect(parseDashboardState(search)).toEqual(DEFAULT_STATE);
+    expect(parseDashboardState(search)).toEqual({ ...DEFAULT_STATE, view: "overview" });
   });
 
   it("drops duplicates, unknown codes and more than eight comparison countries", () => {

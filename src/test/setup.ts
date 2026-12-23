@@ -1,6 +1,9 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach } from "vitest";
+
+// The first view of a run also has to load its code, which takes a while on a busy machine.
+configure({ asyncUtilTimeout: 5_000 });
 
 class ResizeObserverStub implements ResizeObserver {
   observe(): void {
@@ -16,6 +19,8 @@ class ResizeObserverStub implements ResizeObserver {
 
 window.ResizeObserver = ResizeObserverStub;
 window.scrollTo = () => undefined;
+// jsdom cannot draw. Without a context the story shows everything except the globe.
+HTMLCanvasElement.prototype.getContext = () => null;
 window.matchMedia = (query) =>
   Object.assign(new EventTarget(), { matches: false, media: query }) as MediaQueryList;
 

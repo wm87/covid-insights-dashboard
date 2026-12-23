@@ -1,7 +1,15 @@
 import { findCountryByCode } from "../domain/countries";
 import { METRICS, type Metric } from "../domain/types";
 
-export const VIEWS = ["overview", "trends", "heatmap", "map", "countries", "sources"] as const;
+export const VIEWS = [
+  "story",
+  "overview",
+  "trends",
+  "heatmap",
+  "map",
+  "countries",
+  "sources",
+] as const;
 export type View = (typeof VIEWS)[number];
 
 export const GROUPINGS = ["country", "continent"] as const;
@@ -23,7 +31,7 @@ export interface DashboardState {
 }
 
 export const DEFAULT_STATE: DashboardState = {
-  view: "overview",
+  view: "story",
   metric: "confirmed",
   country: null,
   from: null,
@@ -62,7 +70,8 @@ function parseComparison(value: string | null): ComparisonSlots {
 export function parseDashboardState(search: string): DashboardState {
   const params = new URLSearchParams(search);
   return {
-    view: oneOf(VIEWS, params.get("view"), DEFAULT_STATE.view),
+    // Links with a selection but no view existed before the story and mean the overview.
+    view: oneOf(VIEWS, params.get("view"), params.size === 0 ? "story" : "overview"),
     metric: oneOf(METRICS, params.get("metric"), DEFAULT_STATE.metric),
     country: parseCountry(params.get("country")),
     from: parseDate(params.get("from")),
@@ -77,7 +86,6 @@ export function parseDashboardState(search: string): DashboardState {
 export function serializeDashboardState(state: DashboardState): string {
   const comparison = state.comparison.map((code) => code ?? "").join(",");
   const entries: [string, string | null, string | null][] = [
-    ["view", state.view, DEFAULT_STATE.view],
     ["metric", state.metric, DEFAULT_STATE.metric],
     ["country", state.country, null],
     ["from", state.from, null],
@@ -90,8 +98,9 @@ export function serializeDashboardState(state: DashboardState): string {
   for (const [key, value, defaultValue] of entries) {
     if (value !== null && value !== defaultValue) params.set(key, value);
   }
-  const query = params.toString();
-  return query ? `?${query}` : "";
+  const isImplied = state.view === (params.size === 0 ? "story" : "overview");
+  const query = new URLSearchParams([...(isImplied ? [] : [["view", state.view]]), ...params]);
+  return query.size > 0 ? `?${query.toString()}` : "";
 }
 
 /** Adds a country in the first free slot or empties its slot. A full comparison stays as it is. */

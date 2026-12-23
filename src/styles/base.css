@@ -2,7 +2,7 @@
   box-sizing: border-box;
   color: var(--color-text);
   background: var(--color-background);
-  color-scheme: light;
+  color-scheme: light dark;
   accent-color: var(--color-accent);
   font-family: var(--font-body);
   font-size: 100%;
@@ -11,11 +11,16 @@
   text-size-adjust: 100%;
 }
 
+/* The story plays at night, whatever the scheme of the device. */
+:root:has([data-view="story"]) {
+  color-scheme: dark;
+}
+
 :where(html *, html *::before, html *::after) {
   box-sizing: inherit;
 }
 
-:where(body, h1, h2, p, ul, ol, dl, dd, figure, fieldset) {
+:where(body, h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset) {
   margin: 0;
 }
 
@@ -24,7 +29,7 @@
   border: 0;
 }
 
-:where(h1, h2) {
+:where(h1, h2, h3) {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.25;
@@ -39,6 +44,10 @@
 
 :where(h2) {
   font-size: var(--text-lg);
+}
+
+:where(h3) {
+  font-size: var(--text-md);
 }
 
 :where(button, input, select) {
@@ -80,5 +89,12 @@
       background-color 0.15s,
       color 0.15s,
       fill 0.15s;
+  }
+}
+
+/* Views blend into each other. The navigation stays where it is. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) {
+    animation-duration: 0.35s;
   }
 }

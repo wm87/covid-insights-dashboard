@@ -1,10 +1,7 @@
 import { ArchiveError } from "./ArchiveError";
+import { ARCHIVE_FILES } from "./archiveFiles";
 import { buildDataset, parseCumulativeCsv } from "./parseArchive";
 import type { CovidDataset } from "./types";
-
-/** The final commit of the discontinued archive. Pinning it keeps every load reproducible. */
-const ARCHIVE_COMMIT = "4360e50239b4eb6b22f3a1759323748f36752177";
-const ARCHIVE_ROOT = `https://raw.githubusercontent.com/CSSEGISandData/COVID-19/${ARCHIVE_COMMIT}/csse_covid_19_data/csse_covid_19_time_series`;
 
 const MAX_ATTEMPTS = 3;
 const ATTEMPT_TIMEOUT_MS = 20_000;
@@ -28,7 +25,6 @@ async function fetchOnce(url: string, signal: AbortSignal): Promise<string> {
   let response: Response;
   try {
     response = await fetch(url, {
-      credentials: "omit",
       referrerPolicy: "no-referrer",
       signal: AbortSignal.any([signal, AbortSignal.timeout(ATTEMPT_TIMEOUT_MS)]),
     });
@@ -58,14 +54,11 @@ async function fetchText(url: string, signal: AbortSignal): Promise<string> {
 }
 
 export async function loadArchive(signal: AbortSignal): Promise<CovidDataset> {
-  const load = async (name: string) =>
-    parseCumulativeCsv(
-      await fetchText(`${ARCHIVE_ROOT}/time_series_covid19_${name}_global.csv`, signal),
-    );
+  const load = async (url: string) => parseCumulativeCsv(await fetchText(url, signal));
   const [confirmed, deaths, recovered] = await Promise.all([
-    load("confirmed"),
-    load("deaths"),
-    load("recovered"),
+    load(ARCHIVE_FILES.confirmed),
+    load(ARCHIVE_FILES.deaths),
+    load(ARCHIVE_FILES.recovered),
   ]);
   return buildDataset({ confirmed, deaths, recovered });
 }
