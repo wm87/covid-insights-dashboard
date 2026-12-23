@@ -39,6 +39,8 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ### Geändert
 
+- Übersicht und Verlauf öffnen schneller. Diagramme messen nicht mehr die Beschriftung jedes einzelnen
+  Tages, und Summen über alle Länder entstehen in einem Durchgang.
 - Die Archivdateien werden schon mit der Seite angefordert statt erst nach dem Start der Anwendung.
 - Alle Abhängigkeiten auf dem neuesten Stand, darunter TypeScript 7 und Lucide 1.
 - `App.tsx` ist in Fachlogik, App-Schicht, Ansichten und Bausteine aufgeteilt.

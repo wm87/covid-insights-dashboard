@@ -4,7 +4,12 @@ const TICK = { fill: "var(--color-text-muted)", fontSize: 12 } as const;
 
 export const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 } as const;
 
-export const GRID_PROPS = { stroke: "var(--color-border)", vertical: false } as const;
+export const GRID_PROPS = {
+  stroke: "var(--color-border)",
+  vertical: false,
+  // Even without vertical lines, Recharts would measure the label of every single day to place them.
+  verticalCoordinatesGenerator: (): number[] => [],
+} as const;
 
 const DATE_AXIS_PROPS = {
   axisLine: false,
