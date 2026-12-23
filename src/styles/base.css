@@ -50,7 +50,7 @@
   cursor: pointer;
 }
 
-:where(:disabled) {
+:where(:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
   opacity: 0.55;
 }

@@ -15,6 +15,7 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Das 7-Tage-Mittel ignorierte am Anfang eines Zeitraums die Tage davor.
 - Die Suche im Ländervergleich zeigte falsche Rangnummern.
 - Zeitachsen wiederholten bei kurzen Zeiträumen denselben Monat.
+- „Daten neu laden“ war während des Ladens nicht mit der Tastatur erreichbar.
 - Auf Tablets nahm die Navigation zu viel Platz ein, auf kleinen Handys ragten Beschriftungen heraus.
 - Auf mittelgroßen Bildschirmen nutzten Zeitverlauf und Ländervergleich nur die halbe Breite.
 

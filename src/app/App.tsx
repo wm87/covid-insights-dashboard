@@ -61,10 +61,13 @@ export function App() {
               {title}
             </h1>
             <button
+              // A disabled button would drop the keyboard focus as soon as somebody uses it.
+              aria-disabled={isLoading}
               aria-label="Daten neu laden"
               className="icon-button"
-              disabled={isLoading}
-              onClick={reload}
+              onClick={() => {
+                if (!isLoading) reload();
+              }}
               type="button"
             >
               <RefreshCw aria-hidden className={isLoading ? "spinning" : undefined} size={18} />
