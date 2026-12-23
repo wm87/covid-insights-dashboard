@@ -11,6 +11,7 @@ import {
 } from "../../domain/analytics";
 import { METRIC_INFO } from "../../domain/metrics";
 import { formatDate, formatRange } from "../../lib/format";
+import { reloadIfOutdated } from "../../lib/reloadIfOutdated";
 import { ChartLegend } from "../../ui/charts/ChartLegend";
 import { DataTable } from "../../ui/charts/DataTable";
 import { Checkbox } from "../../ui/Checkbox";
@@ -22,7 +23,7 @@ import { Sparkline } from "./Sparkline";
 import { summarize } from "./summary";
 import { AVERAGE_COLOR } from "./trendColors";
 
-const TrendChart = lazy(() => import("./TrendChart"));
+const TrendChart = lazy(reloadIfOutdated(() => import("./TrendChart")));
 
 const CARDS = [
   { metric: "confirmed", title: "Bestätigte Fälle", icon: Activity },

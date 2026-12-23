@@ -6,9 +6,11 @@ import { findFixtureCsv } from "../src/test/archiveFixture";
  * Serves the small test archive instead of GitHub, and fails a test on any console error. That
  * includes violations of the content security policy.
  */
-export const test = base.extend<{ archive: undefined }>({
+export const test = base.extend<{ archive: undefined; expectedProblem: RegExp | null }>({
+  /** For tests that provoke a failure. All other console errors still count. */
+  expectedProblem: [null, { option: true }],
   archive: [
-    async ({ page }, use) => {
+    async ({ page, expectedProblem }, use) => {
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));
       page.on("console", (message) => {
@@ -22,7 +24,7 @@ export const test = base.extend<{ archive: undefined }>({
         }),
       );
       await use(undefined);
-      expect(problems).toEqual([]);
+      expect(problems.filter((problem) => !expectedProblem?.test(problem))).toEqual([]);
     },
     { auto: true },
   ],

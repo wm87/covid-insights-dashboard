@@ -6,6 +6,7 @@ import { CountriesView } from "../features/countries/CountriesView";
 import { OverviewView } from "../features/overview/OverviewView";
 import { SourcesView } from "../features/sources/SourcesView";
 import { TrendsView } from "../features/trends/TrendsView";
+import { reloadIfOutdated } from "../lib/reloadIfOutdated";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
 import { ErrorCard, LoadingCard } from "../ui/StatusCard";
 import type { View } from "./dashboardState";
@@ -16,13 +17,13 @@ import { useArchive } from "./useArchive";
 import { useDashboardState } from "./useDashboardState";
 import type { ViewProps } from "./viewProps";
 
-const StoryView = lazy(() => import("../features/story/StoryView"));
+const StoryView = lazy(reloadIfOutdated(() => import("../features/story/StoryView")));
 
 const VIEW_COMPONENTS: Record<Exclude<View, "story">, ComponentType<ViewProps>> = {
   overview: OverviewView,
   trends: TrendsView,
-  heatmap: lazy(() => import("../features/heatmap/HeatmapView")),
-  map: lazy(() => import("../features/map/MapView")),
+  heatmap: lazy(reloadIfOutdated(() => import("../features/heatmap/HeatmapView"))),
+  map: lazy(reloadIfOutdated(() => import("../features/map/MapView"))),
   countries: CountriesView,
   sources: SourcesView,
 };

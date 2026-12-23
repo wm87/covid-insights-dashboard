@@ -3,6 +3,7 @@ import type { ViewProps } from "../../app/viewProps";
 import { getComparison, getMonthEnds } from "../../domain/analytics";
 import { METRIC_INFO } from "../../domain/metrics";
 import { formatRange } from "../../lib/format";
+import { reloadIfOutdated } from "../../lib/reloadIfOutdated";
 import { ChartLegend } from "../../ui/charts/ChartLegend";
 import { DataTable } from "../../ui/charts/DataTable";
 import { Checkbox } from "../../ui/Checkbox";
@@ -12,7 +13,7 @@ import { LoadingCard } from "../../ui/StatusCard";
 import { getComparisonSeries } from "./comparisonSeries";
 import { CountryPicker } from "./CountryPicker";
 
-const ComparisonChart = lazy(() => import("./ComparisonChart"));
+const ComparisonChart = lazy(reloadIfOutdated(() => import("./ComparisonChart")));
 
 export function TrendsView({ dataset, state, range, update }: ViewProps) {
   const { metric, grouping, comparison } = state;

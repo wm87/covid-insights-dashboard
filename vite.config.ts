@@ -12,7 +12,8 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self'",
   "font-src 'self'",
   "img-src 'self' data:",
-  "connect-src https://raw.githubusercontent.com",
+  // The page itself, to notice a newer version, and the archive.
+  "connect-src 'self' https://raw.githubusercontent.com",
   "base-uri 'none'",
   "form-action 'none'",
   "require-trusted-types-for 'script'",
