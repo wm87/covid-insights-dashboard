@@ -282,9 +282,10 @@
     /* A little more than the cell, because some digits reach out to the left of their box. */
     text-indent: calc(100% + 1rem);
     white-space: nowrap;
+    background: var(--cell);
 
     &[data-missing] {
-      background: var(--color-map-empty);
+      --cell: var(--color-map-empty);
     }
   }
 }
@@ -296,6 +297,14 @@
 
     min-inline-size: calc(var(--name-size) + var(--columns) * 2.5px);
     border-spacing: 0 1px;
+
+    /*
+     * The edges of the weeks rarely meet a whole pixel. Every week reaches a little under the next
+     * one, or the surface would shine through as a light line.
+     */
+    & td:not(:last-child) {
+      box-shadow: 1px 0 var(--cell);
+    }
   }
 }
 

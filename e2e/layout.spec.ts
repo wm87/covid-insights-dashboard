@@ -1,3 +1,4 @@
+import type { BrowserContext } from "@playwright/test";
 import { VIEWS } from "../src/app/dashboardState";
 import { expect, openView, test } from "./fixtures";
 
@@ -138,5 +139,66 @@ test("the heatmap shows the whole archive from tablet size on", async ({ page },
         )
         .toBe(0);
     }
+  }
+});
+
+/** Counts the pixels in one line of the picture that are clearly lighter than both neighbours. */
+async function countLightLines(context: BrowserContext, picture: Buffer): Promise<number> {
+  const reader = await context.newPage();
+  const lines = await reader.evaluate(
+    async (data) => {
+      const image = await createImageBitmap(await (await fetch(data)).blob());
+      const canvas = new OffscreenCanvas(image.width, image.height).getContext("2d");
+      if (!canvas) throw new Error("The browser cannot read the picture.");
+      canvas.drawImage(image, 0, 0);
+      const { data: channels } = canvas.getImageData(0, image.height / 2, image.width, 1);
+      const brightness = Array.from({ length: image.width }, (_, pixel) =>
+        channels.slice(4 * pixel, 4 * pixel + 3).reduce((sum, channel) => sum + channel, 0),
+      );
+      return brightness.filter(
+        (value, pixel) =>
+          value > (brightness[pixel - 1] ?? Infinity) + 12 &&
+          value > (brightness[pixel + 1] ?? Infinity) + 12,
+      ).length;
+    },
+    `data:image/png;base64,${picture.toString("base64")}`,
+  );
+  await reader.close();
+  return lines;
+}
+
+/** Windows often enlarges by these factors, so that the edges of the weeks miss the whole pixels. */
+for (const deviceScaleFactor of [1.25, 1.5]) {
+  test.describe(`on a screen with ${deviceScaleFactor} pixels per unit`, () => {
+    test.use({ deviceScaleFactor, viewport: { width: 768, height: 1024 } });
+
+    test("the heatmap has no light lines between the weeks", async ({ page, context }) => {
+      await page.goto("./?view=heatmap");
+      const cells = page.locator(".heatmap tbody tr").first().locator("td");
+      await expect(cells.first()).toBeVisible();
+      const first = await cells.first().boundingBox();
+      const last = await cells.last().boundingBox();
+      if (!first || !last) throw new Error("The heatmap has no cells.");
+      const picture = await page.screenshot({
+        clip: { ...first, width: last.x + last.width - first.x },
+      });
+      expect(await countLightLines(context, picture)).toBe(0);
+    });
+  });
+}
+
+test("the way to the lights has words where there is room", async ({ page }, { project }) => {
+  test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
+  await openView(page, "story");
+  const words = page.getByText("Lichter formen", { exact: true });
+  for (const [width, hasWords] of [
+    [375, false],
+    [768, true],
+    [1440, true],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect
+      .poll(async () => ((await words.boundingBox())?.width ?? 0) > 60, { message: `${width} px` })
+      .toBe(hasWords);
   }
 });

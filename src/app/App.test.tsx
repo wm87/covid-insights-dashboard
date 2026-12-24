@@ -303,12 +303,13 @@ describe("heatmap", () => {
     const user = await openDashboard("?view=heatmap");
     const [cell] = within(await screen.findByRole("table")).getAllByRole("cell");
     if (!cell) throw new Error("The heatmap has no cells.");
-    const logarithmic = cell.style.backgroundColor;
+    const logarithmic = cell.style.getPropertyValue("--cell");
+    expect(logarithmic).toMatch(/^rgb/);
     fireEvent.pointerMove(cell);
     expect(screen.getByText(/^USA, /)).toBeInTheDocument();
     await user.click(screen.getByRole("checkbox", { name: "Logarithmische Skala" }));
     await user.selectOptions(screen.getByRole("combobox", { name: "Farbschema" }), "Inferno");
-    expect(cell.style.backgroundColor).not.toBe(logarithmic);
+    expect(cell.style.getPropertyValue("--cell")).not.toBe(logarithmic);
   });
 });
 

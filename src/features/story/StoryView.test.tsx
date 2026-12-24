@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../app/App";
@@ -76,6 +76,10 @@ describe("the story", () => {
     try {
       render(<App />);
       const pause = await screen.findByRole("button", { name: "Anhalten" });
+      // The button is there a moment before the story asks for its first frame.
+      await waitFor(() => {
+        expect(vi.getTimerCount()).toBeGreaterThan(0);
+      });
       act(() => {
         vi.advanceTimersByTime(12_000);
       });

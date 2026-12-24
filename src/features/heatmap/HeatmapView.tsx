@@ -150,12 +150,12 @@ export default function HeatmapView({ dataset, state, range, update }: ViewProps
                           style={
                             value === null
                               ? undefined
-                              : {
-                                  backgroundColor: interpolateStops(
+                              : ({
+                                  "--cell": interpolateStops(
                                     palette,
                                     scalePosition(value, maximum, isLogarithmic),
                                   ),
-                                }
+                                } as CSSProperties)
                           }
                         >
                           {formatNumber(value)}
