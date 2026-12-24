@@ -131,11 +131,23 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+
+  /* On the smallest phones a long title such as "Ausbreitungskarte" leaves room for the buttons. */
+  & h1 {
+    min-inline-size: 0;
+    font-size: min(var(--text-xl), 6.6vw);
+    overflow-wrap: anywhere;
+
+    @media (width >= 26rem) {
+      font-size: var(--text-xl);
+    }
+  }
 }
 
 .page-actions {
   display: flex;
   flex: none;
+  align-items: center;
   gap: var(--space-1);
 }
 

@@ -25,8 +25,9 @@
   color-scheme: dark;
 }
 
+/* Set directly instead of inherited, because the content of `details` does not inherit it. */
 :where(html *, html *::before, html *::after) {
-  box-sizing: inherit;
+  box-sizing: border-box;
 }
 
 :where(body, h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset) {

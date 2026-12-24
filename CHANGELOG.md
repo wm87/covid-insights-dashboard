@@ -23,6 +23,8 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Kurz nach einer Veröffentlichung zeigten schon geöffnete oder zwischengespeicherte Seiten statt
   mancher Ansichten nur eine Fehlermeldung. Jetzt laden sie sich einmal selbst neu.
 - Suchfelder reagierten nur in der Mitte auf Tippen und Klicken.
+- Auf Handys mit weniger als 375 Pixeln Breite lagen manche Knöpfe und das Suchfeld der Länderauswahl
+  teilweise außerhalb des Bildschirms.
 - In dunklen Zellen der Heatmap blitzten Reste der verborgenen Zahlen auf.
 - Auf mittelgroßen Bildschirmen nutzten Zeitverlauf und Ländervergleich nur die halbe Breite.
 
