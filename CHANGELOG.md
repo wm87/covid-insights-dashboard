@@ -26,6 +26,8 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Auf Handys mit weniger als 375 Pixeln Breite lagen manche Knöpfe und das Suchfeld der Länderauswahl
   teilweise außerhalb des Bildschirms.
 - In dunklen Zellen der Heatmap blitzten Reste der verborgenen Zahlen auf.
+- Auf manchen Bildschirmen und beim Vergrößern zogen sich helle Linien durch die Heatmap.
+- Auf Tablets zeigte der Weg von der Zeitreise zu den Lichtern nur ein Symbol statt der Beschriftung.
 - Auf mittelgroßen Bildschirmen nutzten Zeitverlauf und Ländervergleich nur die halbe Breite.
 
 ### Hinzugefügt
