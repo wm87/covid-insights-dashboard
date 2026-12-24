@@ -133,6 +133,12 @@
   gap: var(--space-4);
 }
 
+.page-actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+}
+
 .page-footer {
   display: flex;
   flex-wrap: wrap;

@@ -65,6 +65,11 @@ export function SourcesView({ dataset }: ViewProps) {
           </li>
           <li>Kontinente folgen der Einteilung der Vereinten Nationen (UN M49).</li>
           <li>
+            Im Lichtermeer zählt jedes Land für sich, angebrochene Tausend fallen weg. Wo ein Licht
+            innerhalb seines Landes liegt, ist Zufall, denn das Archiv nennt keine Orte.
+          </li>
+          <li>Ein Fall ist nicht dasselbe wie ein Mensch: Viele haben sich mehrmals angesteckt.</li>
+          <li>
             Länder testen und melden unterschiedlich. Vergleiche sind nur eingeschränkt belastbar.
           </li>
           <li>Die Daten eignen sich nicht für medizinische Entscheidungen.</li>

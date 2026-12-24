@@ -14,26 +14,23 @@ test("the site opens with a story that plays and can be stopped", async ({ page 
 test("the globe is drawn and turns with the pointer", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openView(page, "story");
-  const globe = page.locator(".story-globe");
-  const readPixels = () =>
-    globe.evaluate((element) => {
-      const canvas = element as HTMLCanvasElement;
-      const middle = Math.floor(canvas.width / 2);
-      const data = canvas.getContext("2d")?.getImageData(middle, middle, 80, 80).data ?? [];
-      return Array.from(data).join();
-    });
-  const before = await readPixels();
-  expect(new Set(before.split(",")).size).toBeGreaterThan(3);
-
-  const box = await globe.boundingBox();
+  // Whichever of the two this browser can draw: the lights or the simpler globe.
+  const box = await page.locator(".light-canvas, .story-globe").boundingBox();
   if (!box) throw new Error("The globe has no size.");
-  const x = box.x + box.width * 0.6;
-  const y = box.y + box.height * 0.25;
+  const isWide = box.width > 700;
+  const x = box.x + box.width * (isWide ? 0.75 : 0.5);
+  const y = box.y + box.height * (isWide ? 0.3 : 0.2);
+  const clip = { x: x - 60, y: y - 60, width: 120, height: 120 };
+  const takePicture = async () => (await page.screenshot({ clip })).toString("base64");
+  await expect(page.locator(".light-legend, .story-globe").first()).toBeVisible();
+  const before = await takePicture();
+  // An even area would shrink to a few hundred bytes.
+  expect(before.length).toBeGreaterThan(2_000);
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x - 90, y, { steps: 5 });
   await page.mouse.up();
-  expect(await readPixels()).not.toBe(before);
+  await expect.poll(takePicture).not.toBe(before);
 });
 
 test("nobody is moved who prefers stillness", async ({ page }) => {

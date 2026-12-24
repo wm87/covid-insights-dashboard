@@ -33,7 +33,7 @@ export const test = base.extend<{ archive: undefined; expectedProblem: RegExp | 
 /** Opens a view and waits until it shows data. */
 export async function openView(page: Page, view: View, query = ""): Promise<void> {
   await page.goto(`./?view=${view}${query}`);
-  await expect(page.locator(".story-text, .panel").first()).toBeVisible();
+  await expect(page.locator(".story-text, .lights-panel, .panel").first()).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveCount(0);
 }
 

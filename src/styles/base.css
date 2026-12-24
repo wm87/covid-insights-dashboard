@@ -11,8 +11,17 @@
   text-size-adjust: 100%;
 }
 
-/* The story plays at night, whatever the scheme of the device. */
-:root:has([data-view="story"]) {
+/* What somebody has chosen counts more than the device, see `colorScheme.ts`. */
+:root[data-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
+/* On the stage it is always night, whatever the scheme of the device. Lights need the dark. */
+:root:has([data-stage="true"]) {
   color-scheme: dark;
 }
 

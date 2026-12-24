@@ -1,11 +1,17 @@
-import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
-import { useCallback, useMemo, useRef, type ReactNode } from "react";
+import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward, Sparkles } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
 import type { DashboardState } from "../../app/dashboardState";
 import type { UpdateDashboard } from "../../app/useDashboardState";
 import { useMediaQuery } from "../../app/useMediaQuery";
 import { ViewLink } from "../../app/ViewLink";
 import type { CovidDataset } from "../../domain/types";
 import { formatDate, formatNumber } from "../../lib/format";
+import { getStoryFrames } from "../../lights/forms";
+import { LightLegend } from "../../lights/LightLegend";
+import { SoundToggle } from "../../lights/SoundToggle";
+import { useLights } from "../../lights/useLights";
+import { useSound } from "../../lights/useSound";
+import { useTurn } from "../../lights/useTurn";
 import { CHAPTERS } from "./chapters";
 import { createStoryData, interpolateDay } from "./storyData";
 import { StoryScrubber } from "./StoryScrubber";
@@ -23,7 +29,19 @@ interface StoryViewProps {
   readonly status: ReactNode;
 }
 
-const INITIAL_FRAME: StoryFrame = { day: 0, stop: 0, focus: CHAPTERS[0].focus };
+const INITIAL_FRAME: StoryFrame = {
+  day: 0,
+  stop: 0,
+  focus: CHAPTERS[0].focus,
+  from: "stars",
+  to: CHAPTERS[0].form,
+  morph: 0,
+  motion: 0,
+};
+/** How much of a turn by hand is left after each picture of the film. */
+const RETURN_RATE = 0.985;
+/** Tails behind the lights while they fly, and only a hint of them otherwise. */
+const TRAIL = { flying: 0.8, resting: 0.3 };
 
 function createStory(dataset: CovidDataset) {
   const toDay = (date: string) =>
@@ -49,11 +67,68 @@ export default function StoryView({ dataset, state, update, heading, status }: S
   const countriesRef = useRef<HTMLElement>(null);
   const sliderRef = useRef<HTMLInputElement>(null);
   const prefersStillness = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const { canvasRef, drawGlobe, handlers } = useGlobe(story?.data ?? null, INITIAL_FRAME);
+  const {
+    canvasRef: lightCanvasRef,
+    isSupported: hasLights,
+    lights,
+    draw: drawLights,
+  } = useLights(dataset, getStoryFrames);
+  const { canvasRef: globeCanvasRef, drawGlobe } = useGlobe(
+    hasLights ? null : (story?.data ?? null),
+    INITIAL_FRAME,
+  );
+  const sound = useSound(lights);
+  const { play: playSound } = sound;
+  const pictureRef = useRef({ frame: INITIAL_FRAME, seconds: -1 });
+  const repaintRef = useRef<() => void>(() => undefined);
+  const { turnRef, handlers } = useTurn(
+    useCallback(() => {
+      repaintRef.current();
+    }, []),
+  );
+
+  const paint = useCallback(
+    (frame: StoryFrame, seconds: number) => {
+      const isMoving = seconds !== pictureRef.current.seconds;
+      pictureRef.current = { frame, seconds };
+      const turn = turnRef.current;
+      if (isMoving) {
+        turn.longitude *= RETURN_RATE;
+        turn.latitude *= RETURN_RATE;
+      }
+      if (!hasLights) {
+        drawGlobe(frame, seconds, turn);
+        return;
+      }
+      const isOpening = frame.from === "stars";
+      // Who prefers stillness sees the forms, but not the flight between them.
+      const morph = prefersStillness ? (isOpening ? 1 : Math.round(frame.morph)) : frame.morph;
+      const trail = morph < 1 ? TRAIL.flying : TRAIL.resting;
+      drawLights({
+        day: frame.day,
+        motion: prefersStillness ? 0 : frame.motion,
+        from: frame.from,
+        to: frame.to,
+        morph,
+        focus: [frame.focus[0] + turn.longitude, frame.focus[1] + turn.latitude],
+        selected: null,
+        pointer: null,
+        trail: isMoving && !prefersStillness ? trail : 0,
+      });
+    },
+    [drawGlobe, drawLights, hasLights, prefersStillness, turnRef],
+  );
+  useEffect(() => {
+    repaintRef.current = () => {
+      paint(pictureRef.current.frame, pictureRef.current.seconds);
+    };
+  }, [paint]);
 
   const onFrame = useCallback(
     (frame: StoryFrame, seconds: number) => {
-      drawGlobe(frame, seconds);
+      const isPassing = seconds !== pictureRef.current.seconds;
+      paint(frame, seconds);
+      playSound(frame.day, isPassing);
       if (!story || !dataset) return;
       const { data } = story;
       const day = Math.floor(frame.day);
@@ -71,7 +146,7 @@ export default function StoryView({ dataset, state, update, heading, status }: S
       }
       stageRef.current?.style.setProperty("--progress", String(frame.day / (data.dayCount - 1)));
     },
-    [dataset, drawGlobe, story],
+    [dataset, paint, playSound, story],
   );
 
   const player = useStoryPlayer(story?.timeline ?? null, !prefersStillness, onFrame);
@@ -79,17 +154,39 @@ export default function StoryView({ dataset, state, update, heading, status }: S
   const chapterDay = story?.stops[player.stop]?.day ?? 0;
   const PlayIcon = player.isPlaying ? Pause : player.isFinished ? RotateCcw : Play;
 
+  useEffect(() => {
+    if (!player.isPlaying) playSound(pictureRef.current.frame.day, false);
+  }, [player.isPlaying, playSound]);
+
   const goToStop = (stop: number) => {
     if (story) player.seek(story.timeline.getSecondsAtStop(stop));
   };
 
   return (
-    <div className="story" ref={stageRef}>
-      <canvas className="story-globe" ref={canvasRef} {...handlers}>
-        Weltkugel. Helle Lichter zeigen, wo gerade viele neue Fälle gemeldet werden.
-      </canvas>
+    <div className="story" data-form={hasLights ? chapter.form : "globe"} ref={stageRef}>
+      {hasLights ? (
+        <canvas className="light-canvas" ref={lightCanvasRef} {...handlers}>
+          Bild aus Lichtern. Jedes steht für dieselbe Zahl bestätigter Fälle und leuchtet auf, wenn
+          sie gemeldet werden.
+        </canvas>
+      ) : (
+        <canvas className="story-globe" ref={globeCanvasRef} {...handlers}>
+          Weltkugel. Helle Lichter zeigen, wo gerade viele neue Fälle gemeldet werden.
+        </canvas>
+      )}
 
-      <header className="story-header">{heading}</header>
+      <header className="story-header">
+        {heading}
+        {hasLights && (
+          <div className="page-actions">
+            <SoundToggle sound={sound} />
+            <ViewLink className="button story-lights" state={state} update={update} view="lights">
+              <Sparkles aria-hidden size={18} />
+              <span>Lichter formen</span>
+            </ViewLink>
+          </div>
+        )}
+      </header>
 
       {story && dataset ? (
         <>
@@ -99,6 +196,16 @@ export default function StoryView({ dataset, state, update, heading, status }: S
               <p className="story-date">{formatDate(chapter.date)}</p>
               <h2>{chapter.title}</h2>
               <p>{chapter.getText(story.data.getFacts(chapterDay))}</p>
+              {hasLights && chapter.lightText && (
+                <p className="story-light-text">
+                  {chapter.lightText}{" "}
+                  {player.stop === CHAPTERS.length - 1 && (
+                    <ViewLink state={state} update={update} view="lights">
+                      Lichter selbst formen
+                    </ViewLink>
+                  )}
+                </p>
+              )}
               {chapter.source && (
                 <p className="story-source">
                   Quelle zum Ereignis: <a href={chapter.source.url}>{chapter.source.label}</a>
@@ -108,9 +215,12 @@ export default function StoryView({ dataset, state, update, heading, status }: S
           </div>
 
           <div className="story-status">
-            <p>
-              Stand <strong ref={dateRef} />
-            </p>
+            <div className="story-stand">
+              <p>
+                Stand <strong ref={dateRef} />
+              </p>
+              {lights && <LightLegend unit={lights.unit} />}
+            </div>
             <dl className="story-figures">
               <div>
                 <dt>Bestätigte Fälle</dt>

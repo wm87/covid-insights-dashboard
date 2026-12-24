@@ -1,4 +1,4 @@
-import type { LonLat } from "../../domain/worldGeometry";
+import type { LonLat } from "../../domain/types";
 import { interpolateStops, scalePosition, type ColorStops } from "../../lib/color";
 import { BORDER_LINES, GLOBE_SHAPES, GlobeCamera, GRATICULE_LINES } from "./globeGeometry";
 

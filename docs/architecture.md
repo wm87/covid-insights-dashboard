@@ -7,6 +7,8 @@ Abhängigkeiten zeigen nur nach unten.
 ```mermaid
 flowchart TD
   app["app: Zustand, Navigation, Filter"] --> features["features: Zeitreise und Ansichten"]
+  features --> lights["lights: Lichter, Klang"]
+  lights --> domain
   features --> ui["ui: Bausteine ohne Fachwissen"]
   features --> domain["domain: Archiv, Länder, Auswertung"]
   ui --> lib["lib: Formate, Farben, Download"]
@@ -46,6 +48,9 @@ Filteränderung nicht. Unbekannte Werte fallen auf den Standard zurück.
 Ohne Angaben beginnt die Zeitreise. Eine Adresse mit Filtern, aber ohne `view`, öffnet die Übersicht.
 So führen Links aus der Zeit vor der Zeitreise weiterhin zum selben Ziel.
 
+Einzige Ausnahme ist die Wahl zwischen hell und dunkel. Sie gehört zur Person und nicht zur Ansicht, ein
+geteilter Link soll sie niemandem aufdrängen.
+
 ### Die Zeitreise rechnet, statt zu behaupten
 
 Die Texte in `chapters.ts` enthalten keine Fallzahlen. Sie kommen beim Abspielen aus dem Archiv. Was das
@@ -54,7 +59,29 @@ Archiv nicht belegen kann, etwa die erste Impfung, nennt eine Quelle, und ein Te
 `storyTimeline.ts` übersetzt Sekunden in Tag, Blickrichtung und Kapitel, als reine Funktion. Abspielen,
 Springen und Ziehen verwenden dieselbe Zeitachse und können sich deshalb nicht widersprechen.
 
+### Ein Licht steht immer für gleich viele Fälle
+
+676 Millionen kann sich niemand vorstellen. Das Lichtermeer zeigt die Zahl deshalb als Menge: ein Licht
+je 1.000 bestätigte Fälle, ein weißes je 1.000 Todesfälle. Ein Fall ist nicht dasselbe wie ein Mensch,
+weil sich viele mehrmals angesteckt haben. Die Oberfläche spricht deshalb nur von Fällen.
+
+- `lights.ts` berechnet für jedes Licht Tag, Land und den Platz in jeder Form. Angebrochene Tausend
+  eines Landes fallen weg, Korrekturen nehmen kein Licht zurück. Der Platz innerhalb eines Landes ist
+  Zufall, denn das Archiv nennt keine Orte. Es sind bei jedem Besuch dieselben Plätze.
+- `lightRenderer.ts` legt alles einmal auf die Grafikkarte. Danach gehen je Bild nur noch Tag, Blick und
+  Form hinüber, und die Karte berechnet, wo jedes Licht gerade ist. Auf einer Radeon RX 7800 XT kostet
+  ein Bild rund 1,3 Millisekunden.
+- Die Farbe zeigt, wie hoch die Welle des Landes am Tag des Lichts war. In der Form „Länder“ entstehen
+  dadurch Jahresringe.
+- Handys beginnen mit 2.500 Fällen je Licht. Braucht die Grafikkarte zu lange, werden es weniger Lichter,
+  und die Legende nennt den neuen Wert. Ohne WebGL 2 zeigt die Zeitreise den Globus auf Canvas.
+
+Die Berechnung läuft in Schritten von wenigen Millisekunden, damit die Seite dabei bedienbar bleibt. Der
+Klang entsteht mit der Web Audio API aus denselben Wochenwerten und beginnt nur auf Wunsch.
+
 ### Der Globus rechnet mit fertigen Punkten
+
+Er vertritt die Lichter, wo es kein WebGL 2 gibt.
 
 Eine Kartenprojektion braucht für jeden Punkt mehrere Winkelfunktionen. Auf einem vierfach gebremsten
 Prozessor schaffte der Globus damit 8 Bilder pro Sekunde. Jetzt liegen alle Umrisse als Punkte auf der
@@ -69,6 +96,14 @@ startet sie nicht von selbst.
 Jede Farbe steht einmal als `light-dark()` in `tokens.css`. Die Linienfarben haben für den dunklen
 Hintergrund eigene, auf Farbfehlsichtigkeit geprüfte Töne. Die Zeitreise ist immer dunkel, weil die
 Lichter auf hellem Grund nicht zu sehen wären.
+
+Ohne eigene Wahl entscheidet das Gerät. Der Schalter setzt `data-scheme` am `html`-Element und merkt sich
+die Wahl in `localStorage`. Wer zu dem zurückkehrt, was das Gerät sagt, folgt ihm wieder. Das kleine
+Skript `public/color-scheme.js` läuft vor dem ersten Bild, damit die anderen Farben nicht aufblitzen. Es
+ist eine eigene Datei, weil die Content Security Policy eingebettete Skripte verbietet.
+
+Der Speicherschlüssel trägt bewusst nicht den Namen dieser App. Andere Apps unter derselben Adresse können
+die Wahl so übernehmen.
 
 ### Eine Ländertabelle statt Namensabgleich
 

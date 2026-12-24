@@ -17,7 +17,7 @@
 [Schnellstart](#schnellstart) · [Funktionen](#funktionen) · [Architektur](docs/architecture.md) · [Mitarbeiten](CONTRIBUTING.md) · [Änderungen](CHANGELOG.md)
 
 <a href="https://wm87.github.io/covid-insights-dashboard/">
-  <img src="docs/screenshots/story-desktop.png" width="900" alt="Zeitreise: ein leuchtender Globus am Höhepunkt der Pandemie im Januar 2022, darunter die Kurve der weltweiten Fälle. Ein Klick öffnet die Live-Demo." />
+  <img src="docs/screenshots/story-desktop.png" width="900" alt="Letztes Kapitel der Zeitreise: ein Meer aus 676.472 Lichtern, eines je 1.000 bestätigte Fälle, darüber ein Stern je 1.000 Todesfälle. Ein Klick öffnet die Live-Demo." />
 </a>
 
 </div>
@@ -32,6 +32,7 @@ Jede Ansicht hat eine eigene Adresse. Diese Links öffnen die Live-Demo mit fert
 | Frage                                    | Ansicht                                                                                                                                                        |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Was ist in den drei Jahren passiert?     | [Zeitreise](https://wm87.github.io/covid-insights-dashboard/)                                                                                                  |
+| Wie viel sind 676 Millionen Fälle?       | [Lichtermeer](https://wm87.github.io/covid-insights-dashboard/?view=lights)                                                                                    |
 | Wie verlief die Pandemie in Deutschland? | [Übersicht Deutschland](https://wm87.github.io/covid-insights-dashboard/?metric=newConfirmed&country=DE)                                                       |
 | Wen traf die Omikron-Welle wann?         | [Vier Länder im Vergleich](https://wm87.github.io/covid-insights-dashboard/?view=trends&metric=newConfirmed&from=2021-12-01&to=2022-05-31&compare=DE,FR,IT,GB) |
 | Wo gab es die meisten Todesfälle?        | [Weltkarte](https://wm87.github.io/covid-insights-dashboard/?view=map&metric=deaths)                                                                           |
@@ -40,24 +41,39 @@ Jede Ansicht hat eine eigene Adresse. Diese Links öffnen die Live-Demo mit fert
 
 ## Funktionen
 
-- **Zeitreise zum Einstieg:** Ein Globus erzählt die Pandemie in sieben Kapiteln. Anhalten, durch die
+- **Ein Licht für je 1.000 Fälle:** 676.472 Lichter zeigen, wie viel das ist. Dieselben Lichter werden
+  zu Globus, Karte, Welle, Ländern und Meer. Weiße Lichter stehen für die Todesfälle.
+- **Zeitreise zum Einstieg:** Die Lichter erzählen die Pandemie in sieben Kapiteln. Anhalten, durch die
   Wellen ziehen und die Erde von Hand drehen geht jederzeit. Alle Zahlen stammen aus dem Archiv, jedes
   Ereignis nennt seine Quelle.
+- **Zum Hören:** Auf Wunsch wird aus den Wellen Klang. Er entsteht im Browser aus denselben Zahlen.
 - **In einfachen Worten:** Die Übersicht fasst jedes Land in wenigen Sätzen zusammen.
+- **Dein Tag, dein Land:** Im Lichtermeer lässt sich jeder Tag und jedes Land wählen und als Bild
+  speichern.
 - **Sechs Ansichten zum Vertiefen:** Übersicht, Verlauf, Heatmap, Karte, Länder und Quellen, alle mit
   denselben Filtern für Land, Kennzahl und Zeitraum.
-- **Hell und dunkel:** Die Anwendung folgt der Einstellung deines Geräts.
+- **Hell und dunkel:** Die Anwendung folgt der Einstellung deines Geräts. Ein Schalter oben rechts ändert
+  das.
 - **Teilbar:** Die Auswahl steht in der Adresse. Links, Lesezeichen und die Zurück-Taste
   funktionieren wie erwartet.
 - **Ehrlich bei Lücken:** Nicht gemeldete Werte heißen „k. A.“ und werden nie als null gerechnet.
 - **Für alle bedienbar:** Tastatur, Screenreader und Handy. Jedes Diagramm gibt es auch als Tabelle,
   die Linienfarben sind auf Farbfehlsichtigkeit geprüft. Wer
-  im Gerät weniger Bewegung eingestellt hat, sieht ruhige Bilder.
+  im Gerät weniger Bewegung eingestellt hat, sieht ruhige Bilder. Schwächere Geräte zeigen weniger
+  Lichter, und die Seite sagt, wofür eines steht.
 - **Zum Weiterrechnen:** CSV-Export für ein Land oder die ganze Welt.
 - **Datensparsam:** Kein Konto, keine Cookies, kein Tracking. Außer der Seite selbst werden nur die
-  Quelldaten von GitHub geladen.
+  Quelldaten von GitHub geladen. Gespeichert wird höchstens die Farbwahl, und nur im eigenen Browser.
 
 <table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/lights-countries.png" alt="Lichtermeer in der Form Länder: jede Scheibe ein Land, mit Jahresringen aus den Wellen" /></td>
+    <td width="50%"><img src="docs/screenshots/lights-map.png" alt="Lichtermeer in der Form Karte am 8. Mai 2021: Indien leuchtet hell" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Länder</strong>: Wellen als Jahresringe, die Fläche zeigt die Fälle</td>
+    <td align="center"><strong>Karte</strong>: 8. Mai 2021, die Welle in Indien</td>
+  </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/overview-desktop.png" alt="Übersicht für Deutschland mit Zusammenfassung, Kennzahlen, Verlauf und Rangliste" /></td>
     <td width="50%"><img src="docs/screenshots/world-map-desktop.png" alt="Weltkarte mit bestätigten Fällen je Land im dunklen Modus" /></td>
@@ -108,7 +124,7 @@ npm run dev
 | Bereich             | Eingesetzt                                                          |
 | ------------------- | ------------------------------------------------------------------- |
 | Oberfläche          | React 19, TypeScript 7, CSS mit Cascade Layers und Design-Tokens    |
-| Diagramme und Karte | Recharts 3, D3 Geo, TopoJSON, Globus auf Canvas ohne 3D-Bibliothek  |
+| Diagramme und Karte | Recharts 3, D3 Geo, TopoJSON, Lichter mit WebGL 2 ohne Bibliothek   |
 | Daten               | Papa Parse, eigene Ländertabelle mit ISO-Codes                      |
 | Build               | Vite 8                                                              |
 | Qualität            | ESLint 10 mit Typinformationen, Prettier, Vitest 5, Playwright, axe |
@@ -126,7 +142,8 @@ flowchart LR
 ```text
 src/
 ├── app/        Zustand in der URL, Navigation, Filter
-├── features/   Zeitreise und Ansichten
+├── features/   Zeitreise, Lichtermeer und Ansichten
+├── lights/     Lichter berechnen, zeichnen und hörbar machen
 ├── domain/     Archiv laden und prüfen, Länder, Auswertung. Ohne React
 ├── ui/         Wiederverwendbare Bausteine und Diagrammteile
 ├── lib/        Formate, Farben, Download

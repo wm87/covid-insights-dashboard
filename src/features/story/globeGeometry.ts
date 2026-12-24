@@ -1,6 +1,7 @@
 import { geoGraticule10 } from "d3-geo";
 import type { Geometry, Position } from "geojson";
-import { WORLD_BORDERS, WORLD_SHAPES, type LonLat } from "../../domain/worldGeometry";
+import type { LonLat } from "../../domain/types";
+import { WORLD_BORDERS, WORLD_SHAPES } from "../../domain/worldGeometry";
 
 /** Points on the unit sphere, three numbers each. */
 type Points = Float32Array;

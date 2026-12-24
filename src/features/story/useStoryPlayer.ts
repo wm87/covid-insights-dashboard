@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { StoryFrame, StoryTimeline } from "./storyTimeline";
 
 /** Slow devices skip frames instead of slowing the story down. After a pause it does not jump. */
@@ -39,7 +39,8 @@ export function useStoryPlayer(
     [timeline, onFrame],
   );
 
-  useEffect(() => {
+  // Before the first picture appears, because the figures would be empty for a moment.
+  useLayoutEffect(() => {
     if (timeline) onFrame(timeline.getFrame(secondsRef.current), secondsRef.current);
   }, [timeline, onFrame]);
 

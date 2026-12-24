@@ -1,3 +1,5 @@
+export type LonLat = readonly [longitude: number, latitude: number];
+
 export const METRICS = ["confirmed", "newConfirmed", "deaths", "recovered", "active"] as const;
 
 export type Metric = (typeof METRICS)[number];

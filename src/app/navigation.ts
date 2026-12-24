@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Map as MapIcon,
   Orbit,
+  Sparkles,
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
@@ -16,10 +17,19 @@ interface NavigationItem {
   readonly label: string;
   readonly title: string;
   readonly icon: LucideIcon;
+  /** The bottom bar of a phone has no room left. There the start leads to it. */
+  readonly isHiddenOnPhones?: boolean;
 }
 
 export const NAVIGATION: readonly NavigationItem[] = [
   { view: "story", label: "Start", title: "Drei Jahre, die alle betrafen", icon: Orbit },
+  {
+    view: "lights",
+    label: "Lichter",
+    title: "Lichtermeer",
+    icon: Sparkles,
+    isHiddenOnPhones: true,
+  },
   { view: "overview", label: "Übersicht", title: "Übersicht", icon: LayoutDashboard },
   { view: "trends", label: "Verlauf", title: "Zeitverlauf", icon: TrendingUp },
   { view: "heatmap", label: "Heatmap", title: "Heatmap", icon: Grid3x3 },
