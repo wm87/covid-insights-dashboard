@@ -260,7 +260,7 @@ export default function LightsView({ dataset, state, update, heading, status }: 
           </button>
           <ViewLink className="button lights-film" state={state} update={update} view="story">
             <Clapperboard aria-hidden size={18} />
-            Zeitreise
+            <span>Zeitreise</span>
           </ViewLink>
         </div>
       </header>

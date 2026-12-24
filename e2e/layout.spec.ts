@@ -32,8 +32,10 @@ for (const view of VIEWS) {
   test(`${view} is easy to tap and keeps labels in place`, async ({ page }, { project }) => {
     test.skip(project.name === "mobile", "The widths are set here, one project is enough.");
     await openView(page, view, "&metric=newConfirmed");
+    const picker = page.getByText("Länder wählen");
+    if ((await picker.count()) > 0) await picker.click();
 
-    for (const width of [320, 375, 768, 1440]) {
+    for (const width of [320, 360, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const problems = await page.evaluate((minimum) => {
         const isVisible = (element: Element) => element.getClientRects().length > 0;
@@ -50,6 +52,15 @@ for (const view of VIEWS) {
           })
           .map((element) => `too small: ${describe(element)}`);
 
+        // The stage hides what is too wide, so there is no scroll bar that would give it away.
+        const cutOff = [...document.querySelectorAll("main :is(button, select, input, a)")]
+          .filter((element) => element.checkVisibility() && !element.closest(".table-scroll"))
+          .filter((element) => {
+            const { left, right } = element.getBoundingClientRect();
+            return left < -1 || right > window.innerWidth + 1;
+          })
+          .map((element) => `cut off: ${describe(element)}`);
+
         const spilling = [...document.querySelectorAll("nav a span")]
           .filter(isVisible)
           .filter((label) => {
@@ -59,7 +70,7 @@ for (const view of VIEWS) {
           })
           .map((label) => `spills over: ${describe(label)}`);
 
-        return [...tooSmall, ...spilling];
+        return [...tooSmall, ...cutOff, ...spilling];
       }, MIN_TARGET_SIZE);
       expect(problems, `at ${width} px`).toEqual([]);
     }
