@@ -7,8 +7,8 @@ import { preview } from "vite";
 
 const desktop = (height: number) => ({ viewport: { width: 1440, height } });
 
-/** The chapter about the peak, where the globe has most to show. */
-const PEAK = 5;
+/** The last chapter, in which all lights together become the sea. */
+const FINALE = 6;
 
 interface Shot {
   readonly file: string;
@@ -22,8 +22,18 @@ const SHOTS: readonly Shot[] = [
   {
     file: "docs/screenshots/story-desktop.png",
     query: "",
-    chapter: PEAK,
+    chapter: FINALE,
     device: desktop(860),
+  },
+  {
+    file: "docs/screenshots/lights-countries.png",
+    query: "?view=lights",
+    device: desktop(940),
+  },
+  {
+    file: "docs/screenshots/lights-map.png",
+    query: "?view=lights&form=map&to=2021-05-08",
+    device: desktop(940),
   },
   {
     file: "docs/screenshots/overview-desktop.png",
@@ -48,14 +58,14 @@ const SHOTS: readonly Shot[] = [
   {
     file: "docs/screenshots/story-mobile.png",
     query: "",
-    chapter: PEAK,
+    chapter: FINALE,
     device: { ...devices["Pixel 7"] },
   },
   // The size that link previews expect.
   {
     file: "public/social-preview.png",
     query: "",
-    chapter: PEAK,
+    chapter: FINALE,
     device: { viewport: { width: 1200, height: 630 } },
   },
 ];
@@ -73,7 +83,9 @@ try {
       });
       const page = await context.newPage();
       await page.goto(`http://localhost:4320/${query}`);
-      await page.locator(".story-text, .panel h2").first().waitFor();
+      await page.locator(".story-text, .lights-panel, .panel h2").first().waitFor();
+      // The legend only appears together with the lights.
+      if (!query || query.includes("lights")) await page.locator(".light-legend").first().waitFor();
       await page.getByRole("progressbar").waitFor({ state: "detached" });
       for (let skipped = 0; skipped < chapter; skipped += 1) {
         await page.getByRole("button", { name: "Nächstes Kapitel" }).click();

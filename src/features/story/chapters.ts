@@ -1,5 +1,6 @@
-import type { LonLat } from "../../domain/worldGeometry";
+import type { LonLat } from "../../domain/types";
 import { formatCompact, formatNumber } from "../../lib/format";
+import type { LightForm } from "../../lights/forms";
 import type { StoryFacts } from "./storyData";
 
 interface Source {
@@ -12,10 +13,14 @@ export interface Chapter {
   readonly focus: LonLat;
   readonly travel: number;
   readonly hold: number;
+  /** What the lights show during this chapter. */
+  readonly form: LightForm;
   readonly title: string;
   /** All figures come from the archive. Only the events need a source. */
   readonly getText: (facts: StoryFacts) => string;
   readonly source?: Source;
+  /** Explains a new form. Only shown where the lights can be seen. */
+  readonly lightText?: string;
 }
 
 const WORLD_POPULATION = 8_000_000_000;
@@ -26,6 +31,7 @@ export const CHAPTERS: readonly [Chapter, ...(readonly Chapter[])] = [
     focus: [108, 30],
     travel: 0,
     hold: 5,
+    form: "globe",
     title: "Es beginnt leise",
     getText: ({ confirmed, countries, getConfirmed }) =>
       `Am ersten Tag der Aufzeichnung sind ${formatNumber(confirmed)} Fälle bekannt, ${formatNumber(getConfirmed("China"))} davon in China. Weltweit melden ${countries} Länder Infektionen.`,
@@ -35,6 +41,7 @@ export const CHAPTERS: readonly [Chapter, ...(readonly Chapter[])] = [
     focus: [12, 44],
     travel: 6,
     hold: 4,
+    form: "globe",
     title: "Eine Pandemie",
     getText: ({ confirmed, countries }) =>
       `Sieben Wochen später stuft die Weltgesundheitsorganisation den Ausbruch als Pandemie ein. Jetzt sind ${countries} Länder betroffen und ${formatNumber(confirmed)} Fälle bestätigt.`,
@@ -48,6 +55,7 @@ export const CHAPTERS: readonly [Chapter, ...(readonly Chapter[])] = [
     focus: [-92, 38],
     travel: 5,
     hold: 4,
+    form: "globe",
     title: "Die erste Million",
     getText: ({ deaths, getNewCases }) =>
       `Zehn Wochen nach Beginn der Aufzeichnung ist die erste Million Fälle überschritten. ${formatNumber(deaths)} Menschen sind gestorben. Die USA melden an diesem Tag ${formatNumber(getNewCases("US"))} neue Fälle, mehr als jedes andere Land.`,
@@ -57,6 +65,7 @@ export const CHAPTERS: readonly [Chapter, ...(readonly Chapter[])] = [
     focus: [-2, 52],
     travel: 10,
     hold: 5,
+    form: "globe",
     title: "Ein Lichtblick",
     getText: ({ deaths }) =>
       `In Coventry wird die 90-jährige Margaret Keenan als erster Mensch nach der Zulassung mit dem Impfstoff von Pfizer geimpft. Bis zu diesem Tag sind ${formatCompact(deaths)} Menschen an oder mit COVID-19 gestorben.`,
@@ -70,6 +79,7 @@ export const CHAPTERS: readonly [Chapter, ...(readonly Chapter[])] = [
     focus: [79, 22],
     travel: 8,
     hold: 5,
+    form: "globe",
     title: "Die Welle in Indien",
     getText: ({ getAverage }) =>
       `Indien meldet im Schnitt ${formatNumber(getAverage("India"))} neue Fälle am Tag. So viele hatte bis dahin kein anderes Land.`,
@@ -79,7 +89,9 @@ export const CHAPTERS: readonly [Chapter, ...(readonly Chapter[])] = [
     focus: [-38, 36],
     travel: 11,
     hold: 5,
+    form: "wave",
     title: "Der Höhepunkt",
+    lightText: "Die Lichter ordnen sich nach dem Tag ihrer Meldung.",
     getText: ({ worldAverage }) =>
       `Zwei Monate zuvor hat die Weltgesundheitsorganisation die Variante Omikron benannt. Nun werden weltweit im Schnitt ${formatCompact(worldAverage)} neue Fälle am Tag gemeldet, so viele wie nie davor und nie danach.`,
     source: {
@@ -91,8 +103,10 @@ export const CHAPTERS: readonly [Chapter, ...(readonly Chapter[])] = [
     date: "2023-03-09",
     focus: [15, 28],
     travel: 11,
-    hold: 1,
+    hold: 12,
+    form: "sea",
     title: "Die Aufzeichnung endet",
+    lightText: "Vor dir liegen alle Fälle als Meer, darüber die Todesfälle als Sterne.",
     getText: ({ confirmed, deaths }) =>
       `${formatCompact(confirmed)} bestätigte Fälle, rechnerisch einer auf ${Math.round(WORLD_POPULATION / confirmed)} Menschen. ${formatCompact(deaths)} Todesfälle. Viele Infektionen wurden nie erfasst, die wahren Zahlen liegen höher.`,
     source: {

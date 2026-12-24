@@ -3,8 +3,7 @@ import type { Geometry, Polygon } from "geojson";
 import { feature, mesh } from "topojson-client";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { findCountryByMapId, type Country } from "./countries";
-
-export type LonLat = readonly [longitude: number, latitude: number];
+import type { LonLat } from "./types";
 
 export interface WorldShape {
   readonly key: string;

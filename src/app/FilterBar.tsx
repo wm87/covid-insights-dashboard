@@ -1,9 +1,10 @@
 import { Download } from "lucide-react";
-import { COUNTRIES, type Country } from "../domain/countries";
+import type { Country } from "../domain/countries";
 import { toCsv } from "../domain/csv";
 import { METRIC_INFO } from "../domain/metrics";
 import { METRICS, type CovidDataset, type DateRange } from "../domain/types";
 import { downloadCsv } from "../lib/downloadCsv";
+import { CountrySelect } from "../ui/CountrySelect";
 import { DateField } from "./DateField";
 import type { DashboardState } from "./dashboardState";
 import type { UpdateDashboard } from "./useDashboardState";
@@ -15,10 +16,6 @@ interface FilterBarProps {
   readonly country: Country | null;
   readonly update: UpdateDashboard;
 }
-
-const COUNTRY_OPTIONS = COUNTRIES.toSorted((left, right) =>
-  left.label.localeCompare(right.label, "de"),
-);
 
 export function FilterBar({ dataset, state, range, country, update }: FilterBarProps) {
   const isDisabled = dataset === null;
@@ -36,23 +33,13 @@ export function FilterBar({ dataset, state, range, country, update }: FilterBarP
 
   return (
     <search aria-label="Daten filtern" className="filter-bar">
-      <label className="field field-wide">
-        <span>Land</span>
-        <select
-          disabled={isDisabled}
-          onChange={({ target }) => {
-            update({ country: target.value || null });
-          }}
-          value={state.country ?? ""}
-        >
-          <option value="">Weltweit</option>
-          {COUNTRY_OPTIONS.map(({ code, label }) => (
-            <option key={code} value={code}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <CountrySelect
+        isDisabled={isDisabled}
+        onChange={(code) => {
+          update({ country: code });
+        }}
+        value={state.country}
+      />
       <label className="field field-wide">
         <span>Kennzahl</span>
         <select

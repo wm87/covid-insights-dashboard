@@ -7,6 +7,8 @@ Abhängigkeiten zeigen nur nach unten.
 ```mermaid
 flowchart TD
   app["app: Zustand, Navigation, Filter"] --> features["features: Zeitreise und Ansichten"]
+  features --> lights["lights: Lichter, Klang"]
+  lights --> domain
   features --> ui["ui: Bausteine ohne Fachwissen"]
   features --> domain["domain: Archiv, Länder, Auswertung"]
   ui --> lib["lib: Formate, Farben, Download"]
@@ -57,7 +59,29 @@ Archiv nicht belegen kann, etwa die erste Impfung, nennt eine Quelle, und ein Te
 `storyTimeline.ts` übersetzt Sekunden in Tag, Blickrichtung und Kapitel, als reine Funktion. Abspielen,
 Springen und Ziehen verwenden dieselbe Zeitachse und können sich deshalb nicht widersprechen.
 
+### Ein Licht steht immer für gleich viele Fälle
+
+676 Millionen kann sich niemand vorstellen. Das Lichtermeer zeigt die Zahl deshalb als Menge: ein Licht
+je 1.000 bestätigte Fälle, ein weißes je 1.000 Todesfälle. Ein Fall ist nicht dasselbe wie ein Mensch,
+weil sich viele mehrmals angesteckt haben. Die Oberfläche spricht deshalb nur von Fällen.
+
+- `lights.ts` berechnet für jedes Licht Tag, Land und den Platz in jeder Form. Angebrochene Tausend
+  eines Landes fallen weg, Korrekturen nehmen kein Licht zurück. Der Platz innerhalb eines Landes ist
+  Zufall, denn das Archiv nennt keine Orte. Es sind bei jedem Besuch dieselben Plätze.
+- `lightRenderer.ts` legt alles einmal auf die Grafikkarte. Danach gehen je Bild nur noch Tag, Blick und
+  Form hinüber, und die Karte berechnet, wo jedes Licht gerade ist. Auf einer Radeon RX 7800 XT kostet
+  ein Bild rund 1,3 Millisekunden.
+- Die Farbe zeigt, wie hoch die Welle des Landes am Tag des Lichts war. In der Form „Länder“ entstehen
+  dadurch Jahresringe.
+- Handys beginnen mit 2.500 Fällen je Licht. Braucht die Grafikkarte zu lange, werden es weniger Lichter,
+  und die Legende nennt den neuen Wert. Ohne WebGL 2 zeigt die Zeitreise den Globus auf Canvas.
+
+Die Berechnung läuft in Schritten von wenigen Millisekunden, damit die Seite dabei bedienbar bleibt. Der
+Klang entsteht mit der Web Audio API aus denselben Wochenwerten und beginnt nur auf Wunsch.
+
 ### Der Globus rechnet mit fertigen Punkten
+
+Er vertritt die Lichter, wo es kein WebGL 2 gibt.
 
 Eine Kartenprojektion braucht für jeden Punkt mehrere Winkelfunktionen. Auf einem vierfach gebremsten
 Prozessor schaffte der Globus damit 8 Bilder pro Sekunde. Jetzt liegen alle Umrisse als Punkte auf der

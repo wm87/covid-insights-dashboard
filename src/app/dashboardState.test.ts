@@ -24,6 +24,7 @@ describe("dashboard state in the URL", () => {
       comparison: ["US", null, "olympics-2020"],
       grouping: "continent",
       showAverage: false,
+      form: "wave",
     };
     expect(parseDashboardState(serializeDashboardState(state))).toEqual(state);
   });

@@ -1,31 +1,20 @@
-import { useCallback, useEffect, useMemo, useRef, type PointerEvent, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, type RefObject } from "react";
 import { WORLD_SHAPES } from "../../domain/worldGeometry";
+import type { Turn } from "../../lights/useTurn";
 import { createGlobeRenderer, type GlobeRenderer } from "./globeRenderer";
 import { interpolateDay, type StoryData } from "./storyData";
 import type { StoryFrame } from "./storyTimeline";
 
-const DEGREES_PER_PIXEL = 0.3;
-const MAX_TILT = 60;
-/** How much of a manual turn is left after each frame of the film. */
-const RETURN_RATE = 0.985;
-
-interface GlobeHandlers {
-  readonly onPointerDown: (event: PointerEvent<HTMLCanvasElement>) => void;
-  readonly onPointerMove: (event: PointerEvent<HTMLCanvasElement>) => void;
-}
-
 interface Globe {
   readonly canvasRef: RefObject<HTMLCanvasElement | null>;
-  readonly drawGlobe: (frame: StoryFrame, seconds: number) => void;
-  readonly handlers: GlobeHandlers;
+  readonly drawGlobe: (frame: StoryFrame, seconds: number, turn: Turn) => void;
 }
 
-/** Draws the story on a globe that can also be turned by hand. */
+/** The story without the graphics card: a globe whose countries glow with their new cases. */
 export function useGlobe(data: StoryData | null, initialFrame: StoryFrame): Globe {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<GlobeRenderer | null>(null);
-  const sceneRef = useRef({ frame: initialFrame, seconds: 0 });
-  const turnRef = useRef({ longitude: 0, latitude: 0 });
+  const sceneRef = useRef({ frame: initialFrame, seconds: 0, turn: { longitude: 0, latitude: 0 } });
 
   const shapes = useMemo(
     () =>
@@ -37,8 +26,11 @@ export function useGlobe(data: StoryData | null, initialFrame: StoryFrame): Glob
   );
 
   const paint = useCallback(() => {
-    const { frame, seconds } = sceneRef.current;
-    const { longitude, latitude } = turnRef.current;
+    const {
+      frame,
+      seconds,
+      turn: { longitude, latitude },
+    } = sceneRef.current;
     rendererRef.current?.draw({
       focus: [frame.focus[0] + longitude, frame.focus[1] + latitude],
       time: seconds,
@@ -52,7 +44,7 @@ export function useGlobe(data: StoryData | null, initialFrame: StoryFrame): Glob
   }, [data, shapes]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
+    const canvas = data && canvasRef.current;
     const renderer = canvas && createGlobeRenderer(canvas);
     if (!renderer) return undefined;
     rendererRef.current = renderer;
@@ -65,36 +57,15 @@ export function useGlobe(data: StoryData | null, initialFrame: StoryFrame): Glob
       observer.disconnect();
       rendererRef.current = null;
     };
-  }, [paint]);
+  }, [data, paint]);
 
   const drawGlobe = useCallback(
-    (frame: StoryFrame, seconds: number) => {
-      const isMoving = seconds !== sceneRef.current.seconds;
-      sceneRef.current = { frame, seconds };
-      if (isMoving) {
-        turnRef.current.longitude *= RETURN_RATE;
-        turnRef.current.latitude *= RETURN_RATE;
-      }
+    (frame: StoryFrame, seconds: number, turn: Turn) => {
+      sceneRef.current = { frame, seconds, turn };
       paint();
     },
     [paint],
   );
 
-  return {
-    canvasRef,
-    drawGlobe,
-    handlers: {
-      onPointerDown: ({ currentTarget, pointerId }) => {
-        currentTarget.setPointerCapture(pointerId);
-      },
-      onPointerMove: ({ currentTarget, pointerId, movementX, movementY }) => {
-        if (!currentTarget.hasPointerCapture(pointerId)) return;
-        const turn = turnRef.current;
-        turn.longitude -= movementX * DEGREES_PER_PIXEL;
-        const tilt = turn.latitude + movementY * DEGREES_PER_PIXEL;
-        turn.latitude = Math.min(MAX_TILT, Math.max(-MAX_TILT, tilt));
-        paint();
-      },
-    },
-  };
+  return { canvasRef, drawGlobe };
 }

@@ -20,8 +20,8 @@
   color-scheme: dark;
 }
 
-/* The story plays at night, whatever the scheme of the device. */
-:root:has([data-view="story"]) {
+/* On the stage it is always night, whatever the scheme of the device. Lights need the dark. */
+:root:has([data-stage="true"]) {
   color-scheme: dark;
 }
 

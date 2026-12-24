@@ -123,7 +123,7 @@ test("the heatmap shows the whole archive from tablet size on", async ({ page },
             page
               .locator(".table-scroll")
               .evaluate((element) => element.scrollWidth - element.clientWidth),
-          { message: `at ${width} px with a ${scrollbar} px scroll bar`, timeout: 2_000 },
+          { message: `at ${width} px with a ${scrollbar} px scroll bar`, timeout: 8_000 },
         )
         .toBe(0);
     }

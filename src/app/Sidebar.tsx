@@ -57,8 +57,8 @@ export function Sidebar({ state, update }: SidebarProps) {
 
       <nav aria-label="Hauptnavigation" className="navigation" id="primary-navigation">
         <ul>
-          {NAVIGATION.map(({ view, label, icon: Icon }) => (
-            <li key={view}>
+          {NAVIGATION.map(({ view, label, icon: Icon, isHiddenOnPhones }) => (
+            <li data-hidden-on-phones={isHiddenOnPhones} key={view}>
               <ViewLink
                 aria-current={state.view === view ? "page" : undefined}
                 state={state}

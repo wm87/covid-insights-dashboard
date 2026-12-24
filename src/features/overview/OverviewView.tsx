@@ -72,6 +72,11 @@ export function OverviewView({ dataset, state, range, country, update }: ViewPro
       <section className="summary">
         <h2>{country ? country.label : "Die Welt"} auf einen Blick</h2>
         <p>{summary.join(" ")}</p>
+        <div>
+          <ViewLink className="text-link" state={state} update={update} view="lights">
+            {country ? country.label : "Alle Fälle"} als Lichtermeer ansehen
+          </ViewLink>
+        </div>
       </section>
 
       <div className="metric-grid">

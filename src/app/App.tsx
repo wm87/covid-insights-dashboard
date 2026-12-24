@@ -18,9 +18,15 @@ import { useArchive } from "./useArchive";
 import { useDashboardState } from "./useDashboardState";
 import type { ViewProps } from "./viewProps";
 
-const StoryView = lazy(reloadIfOutdated(() => import("../features/story/StoryView")));
+/** These views fill the whole stage and bring their own controls. It is always night there. */
+const STAGE_COMPONENTS = {
+  story: lazy(reloadIfOutdated(() => import("../features/story/StoryView"))),
+  lights: lazy(reloadIfOutdated(() => import("../features/lights/LightsView"))),
+};
+type StageView = keyof typeof STAGE_COMPONENTS;
+const isStageView = (view: View): view is StageView => view in STAGE_COMPONENTS;
 
-const VIEW_COMPONENTS: Record<Exclude<View, "story">, ComponentType<ViewProps>> = {
+const VIEW_COMPONENTS: Record<Exclude<View, StageView>, ComponentType<ViewProps>> = {
   overview: OverviewView,
   trends: TrendsView,
   heatmap: lazy(reloadIfOutdated(() => import("../features/heatmap/HeatmapView"))),
@@ -89,18 +95,21 @@ export function App() {
     </ErrorCard>
   );
 
+  const { view } = state;
+  const StageComponent = isStageView(view) ? STAGE_COMPONENTS[view] : null;
+
   return (
-    <div className="app-shell" data-view={state.view}>
+    <div className="app-shell" data-stage={StageComponent !== null} data-view={view}>
       <a className="skip-link" href="#content">
         Zum Inhalt springen
       </a>
       <Sidebar state={state} update={update} />
 
-      {state.view === "story" ? (
+      {StageComponent ? (
         <main className="stage">
-          <ErrorBoundary fallback={crashNotice} key="story">
+          <ErrorBoundary fallback={crashNotice} key={view}>
             <Suspense fallback={<div className="story-header">{heading}</div>}>
-              <StoryView
+              <StageComponent
                 dataset={dataset}
                 heading={heading}
                 state={state}
@@ -149,8 +158,8 @@ export function App() {
             />
 
             {status}
-            {dataset && range && (
-              <ErrorBoundary fallback={crashNotice} key={state.view}>
+            {dataset && range && !isStageView(view) && (
+              <ErrorBoundary fallback={crashNotice} key={view}>
                 <Suspense fallback={<LoadingCard label="Ansicht wird geladen" />}>
                   <DashboardView
                     country={country}
@@ -158,7 +167,7 @@ export function App() {
                     range={range}
                     state={state}
                     update={update}
-                    view={state.view}
+                    view={view}
                   />
                 </Suspense>
               </ErrorBoundary>
@@ -180,7 +189,10 @@ export function App() {
   );
 }
 
-function DashboardView({ view, ...props }: ViewProps & { readonly view: Exclude<View, "story"> }) {
+function DashboardView({
+  view,
+  ...props
+}: ViewProps & { readonly view: Exclude<View, StageView> }) {
   const CurrentView = VIEW_COMPONENTS[view];
   return <CurrentView {...props} />;
 }

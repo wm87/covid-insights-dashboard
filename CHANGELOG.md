@@ -28,6 +28,10 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ### Hinzugefügt
 
+- Lichtermeer: Jedes Licht steht für 1.000 bestätigte Fälle, jedes weiße für 1.000 Todesfälle. Die
+  Lichter tragen die Zeitreise und lassen sich in einer eigenen Ansicht zu Globus, Karte, Welle, Ländern
+  und Meer formen, für jeden Tag und jedes Land.
+- Klang aus den Daten, auf Wunsch zuschaltbar, und Bilder des Lichtermeers zum Speichern.
 - Zeitreise als Einstieg: Ein Globus erzählt die Pandemie in sieben Kapiteln, mit Belegen für jedes
   Ereignis. Links mit Filtern öffnen weiterhin die Übersicht.
 - Zusammenfassung in ganzen Sätzen und kleine Verlaufslinien in der Übersicht.

@@ -1,8 +1,10 @@
 import { findCountryByCode } from "../domain/countries";
 import { METRICS, type Metric } from "../domain/types";
+import { LIGHT_FORMS, type LightForm } from "../lights/forms";
 
 export const VIEWS = [
   "story",
+  "lights",
   "overview",
   "trends",
   "heatmap",
@@ -28,6 +30,8 @@ export interface DashboardState {
   readonly comparison: ComparisonSlots;
   readonly grouping: Grouping;
   readonly showAverage: boolean;
+  /** What the lights show. */
+  readonly form: LightForm;
 }
 
 export const DEFAULT_STATE: DashboardState = {
@@ -39,6 +43,7 @@ export const DEFAULT_STATE: DashboardState = {
   comparison: ["US", "IN", "BR", "DE", "FR"],
   grouping: "country",
   showAverage: true,
+  form: "countries",
 };
 
 export const MAX_COMPARISON = 8;
@@ -79,6 +84,7 @@ export function parseDashboardState(search: string): DashboardState {
     comparison: parseComparison(params.get("compare")),
     grouping: oneOf(GROUPINGS, params.get("group"), DEFAULT_STATE.grouping),
     showAverage: params.get("average") !== "off",
+    form: oneOf(LIGHT_FORMS, params.get("form"), DEFAULT_STATE.form),
   };
 }
 
@@ -93,6 +99,7 @@ export function serializeDashboardState(state: DashboardState): string {
     ["compare", comparison, DEFAULT_STATE.comparison.join(",")],
     ["group", state.grouping, DEFAULT_STATE.grouping],
     ["average", state.showAverage ? "on" : "off", "on"],
+    ["form", state.form, DEFAULT_STATE.form],
   ];
   const params = new URLSearchParams();
   for (const [key, value, defaultValue] of entries) {

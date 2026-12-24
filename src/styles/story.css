@@ -28,9 +28,15 @@
     background:
       linear-gradient(90deg, #070b1a 16rem, rgb(7 11 26 / 80%) 30rem, transparent 42rem),
       linear-gradient(0deg, #070b1a 9rem, transparent 17rem);
+    transition: opacity 2s;
   }
 
-  & > :not(.story-globe) {
+  /* The sea reaches from edge to edge. It only becomes darker where the text is. */
+  &[data-form="sea"]::before {
+    opacity: 0.8;
+  }
+
+  & > :not(.story-globe, .light-canvas) {
     z-index: 2;
   }
 }
@@ -52,6 +58,11 @@
 }
 
 .story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
   & h1 {
     font-family: var(--font-body);
     font-size: var(--text-sm);
@@ -68,6 +79,24 @@
 
   & a {
     pointer-events: auto;
+  }
+}
+
+.story-lights {
+  margin-inline-start: var(--space-2);
+  text-decoration: none;
+  background: rgb(7 11 26 / 60%);
+}
+
+.story-stand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+
+  /* Wide enough for the longest date, so that the legend stays in place. */
+  & > p:first-child {
+    min-inline-size: 9.5rem;
   }
 }
 
@@ -292,7 +321,27 @@
   }
 
   .story::before {
-    background: linear-gradient(transparent 26dvh, rgb(7 11 26 / 80%) 40dvh, #070b1a 47dvh);
+    background:
+      linear-gradient(rgb(7 11 26 / 75%), transparent 5rem),
+      linear-gradient(transparent 26dvh, rgb(7 11 26 / 80%) 40dvh, #070b1a 47dvh);
+  }
+
+  /* The icon is enough here. The last chapter leads there with words. */
+  .story-lights span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .story-stand {
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+
+    & > p:first-child {
+      min-inline-size: 0;
+    }
   }
 
   .story-chapter {
@@ -373,7 +422,9 @@
   }
 
   .story::before {
-    background: linear-gradient(transparent 40dvh, rgb(7 11 26 / 80%) 54dvh, #070b1a 62dvh);
+    background:
+      linear-gradient(rgb(7 11 26 / 75%), transparent 5rem),
+      linear-gradient(transparent 40dvh, rgb(7 11 26 / 80%) 54dvh, #070b1a 62dvh);
   }
 
   .story-text {
@@ -419,6 +470,30 @@
   }
 }
 
+/* The smallest phones show the picture itself instead of a sentence about it. */
+@media (width < 48rem) and (height < 46rem) {
+  .story {
+    gap: var(--space-2);
+  }
+
+  .story-text {
+    gap: var(--space-1);
+  }
+
+  .story-light-text {
+    display: none;
+  }
+
+  .story-stand {
+    font-size: 0.6875rem;
+
+    & .light-legend {
+      gap: var(--space-2);
+      font-size: inherit;
+    }
+  }
+}
+
 @media (width < 48rem) {
   .stage {
     --stage-inset: calc(var(--bottom-bar-size) + env(safe-area-inset-bottom));
@@ -430,5 +505,9 @@
   .story {
     gap: var(--space-3);
     padding-block: var(--space-4);
+  }
+
+  .story-light-text {
+    display: none;
   }
 }
