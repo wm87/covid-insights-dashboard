@@ -11,6 +11,15 @@
   text-size-adjust: 100%;
 }
 
+/* What somebody has chosen counts more than the device, see `colorScheme.ts`. */
+:root[data-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
 /* The story plays at night, whatever the scheme of the device. */
 :root:has([data-view="story"]) {
   color-scheme: dark;

@@ -54,8 +54,9 @@ Jede Ansicht hat eine eigene Adresse. Diese Links öffnen die Live-Demo mit fert
   die Linienfarben sind auf Farbfehlsichtigkeit geprüft. Wer
   im Gerät weniger Bewegung eingestellt hat, sieht ruhige Bilder.
 - **Zum Weiterrechnen:** CSV-Export für ein Land oder die ganze Welt.
+- **Hell oder dunkel:** Die Farben folgen dem Gerät, ein Schalter oben rechts ändert sie.
 - **Datensparsam:** Kein Konto, keine Cookies, kein Tracking. Außer der Seite selbst werden nur die
-  Quelldaten von GitHub geladen.
+  Quelldaten von GitHub geladen. Gespeichert wird höchstens die Farbwahl, und nur im eigenen Browser.
 
 <table>
   <tr>

@@ -7,7 +7,8 @@ vulnerability** in diesem Repository.
 
 ## Was die Anwendung absichert
 
-- Es gibt keinen Server, keine Anmeldung, keine Cookies und keine gespeicherten Nutzerdaten.
+- Es gibt keinen Server, keine Anmeldung, keine Cookies und keine gespeicherten Nutzerdaten. Nur die
+  Wahl zwischen hell und dunkel merkt sich der Browser selbst (`localStorage`).
 - Eine Content Security Policy erlaubt nur eigene Skripte, Stile und Schriften sowie Abrufe von
   `raw.githubusercontent.com`. Trusted Types sind Pflicht. Ein Browser-Test prüft, dass keine andere
   Adresse angesprochen wird.

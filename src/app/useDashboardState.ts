@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { flushSync } from "react-dom";
+import { blend } from "../lib/blend";
 import {
   parseDashboardState,
   serializeDashboardState,
@@ -23,18 +23,6 @@ function subscribe(notify: () => void): () => void {
 }
 
 const getSearch = () => window.location.search;
-
-/** Blends one view into the next where the browser can do so and the user has nothing against it. */
-function blend(change: () => void): void {
-  const prefersStillness = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersStillness || !("startViewTransition" in document)) {
-    change();
-    return;
-  }
-  document.startViewTransition(() => {
-    flushSync(change);
-  });
-}
 
 /** The URL is the only place where filters and the current view are stored. */
 export function useDashboardState(): readonly [DashboardState, UpdateDashboard] {

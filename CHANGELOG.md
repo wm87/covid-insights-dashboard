@@ -31,7 +31,8 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Zeitreise als Einstieg: Ein Globus erzählt die Pandemie in sieben Kapiteln, mit Belegen für jedes
   Ereignis. Links mit Filtern öffnen weiterhin die Übersicht.
 - Zusammenfassung in ganzen Sätzen und kleine Verlaufslinien in der Übersicht.
-- Dunkler Modus nach Einstellung des Geräts und sanfte Übergänge zwischen den Ansichten.
+- Dunkler Modus nach Einstellung des Geräts, dazu ein Schalter für die eigene Wahl.
+- Sanfte Übergänge zwischen den Ansichten.
 - Ansicht und Filter stehen in der Adresse: Links lassen sich teilen, die Zurück-Taste funktioniert.
 - Deutsche Ländernamen, Werte als Tabelle unter jedem Diagramm, Tooltips in Karte und Heatmap.
 - Bedienung per Tastatur und Screenreader nach WCAG 2.2 AA, automatisch geprüft.

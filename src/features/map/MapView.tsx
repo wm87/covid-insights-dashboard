@@ -1,12 +1,12 @@
 import { Pause, Play } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Grouping } from "../../app/dashboardState";
-import { useMediaQuery } from "../../app/useMediaQuery";
 import type { ViewProps } from "../../app/viewProps";
 import { getValueAt, groupByContinent, sumReported } from "../../domain/analytics";
 import { CONTINENT_LABELS, CONTINENTS, type Continent, type Country } from "../../domain/countries";
 import { METRIC_INFO } from "../../domain/metrics";
 import { interpolateStops, scalePosition, SERIES_COLORS, type ColorStops } from "../../lib/color";
+import { useColorScheme } from "../../lib/colorScheme";
 import { formatCompact, formatDate, formatNumber } from "../../lib/format";
 import { PanelHeader } from "../../ui/PanelHeader";
 import { ScaleLegend } from "../../ui/ScaleLegend";
@@ -38,7 +38,7 @@ export default function MapView({ dataset, state, range, update }: ViewProps) {
   const info = METRIC_INFO[metric];
   const [layer, setLayer] = useState<MapLayer>("areas");
   const [grouping, setGrouping] = useState<Grouping>("country");
-  const isDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const isDark = useColorScheme() === "dark";
   const areaStops = isDark ? AREA_STOPS_DARK : AREA_STOPS;
   const timeline = useMapTimeline(range);
   const date = dataset.dates[timeline.index] ?? "";

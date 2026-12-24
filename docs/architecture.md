@@ -46,6 +46,9 @@ Filteränderung nicht. Unbekannte Werte fallen auf den Standard zurück.
 Ohne Angaben beginnt die Zeitreise. Eine Adresse mit Filtern, aber ohne `view`, öffnet die Übersicht.
 So führen Links aus der Zeit vor der Zeitreise weiterhin zum selben Ziel.
 
+Einzige Ausnahme ist die Wahl zwischen hell und dunkel. Sie gehört zur Person und nicht zur Ansicht, ein
+geteilter Link soll sie niemandem aufdrängen.
+
 ### Die Zeitreise rechnet, statt zu behaupten
 
 Die Texte in `chapters.ts` enthalten keine Fallzahlen. Sie kommen beim Abspielen aus dem Archiv. Was das
@@ -69,6 +72,14 @@ startet sie nicht von selbst.
 Jede Farbe steht einmal als `light-dark()` in `tokens.css`. Die Linienfarben haben für den dunklen
 Hintergrund eigene, auf Farbfehlsichtigkeit geprüfte Töne. Die Zeitreise ist immer dunkel, weil die
 Lichter auf hellem Grund nicht zu sehen wären.
+
+Ohne eigene Wahl entscheidet das Gerät. Der Schalter setzt `data-scheme` am `html`-Element und merkt sich
+die Wahl in `localStorage`. Wer zu dem zurückkehrt, was das Gerät sagt, folgt ihm wieder. Das kleine
+Skript `public/color-scheme.js` läuft vor dem ersten Bild, damit die anderen Farben nicht aufblitzen. Es
+ist eine eigene Datei, weil die Content Security Policy eingebettete Skripte verbietet.
+
+Der Speicherschlüssel trägt bewusst nicht den Namen dieser App. Andere Apps unter derselben Adresse können
+die Wahl so übernehmen.
 
 ### Eine Ländertabelle statt Namensabgleich
 

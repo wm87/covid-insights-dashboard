@@ -8,6 +8,7 @@ import { SourcesView } from "../features/sources/SourcesView";
 import { TrendsView } from "../features/trends/TrendsView";
 import { reloadIfOutdated } from "../lib/reloadIfOutdated";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
+import { SchemeToggle } from "../ui/SchemeToggle";
 import { ErrorCard, LoadingCard } from "../ui/StatusCard";
 import type { View } from "./dashboardState";
 import { FilterBar } from "./FilterBar";
@@ -114,18 +115,21 @@ export function App() {
           <main>
             <header className="page-header">
               {heading}
-              <button
-                // A disabled button would drop the keyboard focus as soon as somebody uses it.
-                aria-disabled={isLoading}
-                aria-label="Daten neu laden"
-                className="icon-button"
-                onClick={() => {
-                  if (!isLoading) reload();
-                }}
-                type="button"
-              >
-                <RefreshCw aria-hidden className={isLoading ? "spinning" : undefined} size={18} />
-              </button>
+              <div className="page-actions">
+                <button
+                  // A disabled button would drop the keyboard focus as soon as somebody uses it.
+                  aria-disabled={isLoading}
+                  aria-label="Daten neu laden"
+                  className="icon-button"
+                  onClick={() => {
+                    if (!isLoading) reload();
+                  }}
+                  type="button"
+                >
+                  <RefreshCw aria-hidden className={isLoading ? "spinning" : undefined} size={18} />
+                </button>
+                <SchemeToggle />
+              </div>
             </header>
 
             <p className="notice">
