@@ -19,7 +19,7 @@
     "docs:screenshots": "node scripts/screenshots.ts"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource-variable/manrope": "^5.3.2",
     "d3-geo": "^3.1.2",
     "lucide-react": "^1.96.0",
